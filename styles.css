@@ -7,7 +7,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
-  background-image:radial-gradient(#11302F 1px,transparent 1px);background-size:22px 22px;overflow-x:hidden}
+  background-image:radial-gradient(#11302F 1px,transparent 1px);background-size:22px 22px;overflow-x:hidden;overflow-x:clip}
+html{overflow-x:clip}
 a{color:var(--accent)} a:hover{color:#C2F4EE}
 img{max-width:100%}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.01em}
