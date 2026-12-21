@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barba Productions — From firmware to gear</title>
+<meta name="claude:search" content="Bilingual (English and Portuguese) portfolio website for Barba Productions, a maker of electronics, firmware, watch apps and 3D-printable parts. Dark circuit-board look with a 3D product carousel, scroll animations that rebuild the logo, a layer-by-layer 3D print effect and an Instagram strip.">
+<meta name="description" content="Barba Productions: inventions by a mechatronics engineer — connected clocks, AIS displays, Garmin watch faces, web apps and 3D-printable parts.">
+<meta property="og:title" content="Barba Productions">
+<meta property="og:description" content="Inventions from the workbench: electronics, firmware, apps and 3D printing.">
+<meta property="og:image" content="https://barbaproductions.com/assets/og-image.jpg">
+<meta property="og:url" content="https://barbaproductions.com/">
+<meta name="theme-color" content="#07181A">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="progress"><div class="progress-bar" id="progress"></div></div>
+  <div class="nav-inner wrap">
+    <a class="plate" href="#top" aria-label="Barba Productions — home">
+      <img src="assets/logo/logo.png" alt="Barba Productions" width="1400" height="402">
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#process" data-i18n="nav.process">./process</a>
+      <a href="#products" data-i18n="nav.products">./products</a>
+      <a href="#lab" data-i18n="nav.lab">./lab</a>
+      <a href="#print" data-i18n="nav.print">./3d-print</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+      <a class="btn btn-solid" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">instagram ↗</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="mono accent">&gt; barba.init() <span class="cursor">▍</span></p>
+      <h1 data-i18n-html="hero.title">From firmware<br>to <span class="accent">gear.</span></h1>
+      <p class="lead" data-i18n="hero.lead">The portfolio of a mechatronics engineer: microcontrollers, displays, smartwatch apps and 3D-printed parts. Everything starts here, on the board.</p>
+      <div class="stats mono">
+        <span><strong>ESP32</strong><span data-i18n="hero.s1">controllers</span></span>
+        <span><strong>Garmin</strong>Connect IQ</span>
+        <span><strong>PWA</strong><span data-i18n="hero.s3">web apps</span></span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-solid" href="#products" data-i18n="hero.cta1">see products</a>
+        <a class="btn btn-line" href="#print" data-i18n="hero.cta2">3D print files</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="board" id="board">
+        <svg viewBox="0 0 400 400" class="traces">
+          <g class="t-base"><path d="M20 80H140L170 110H260"/><path d="M20 160H100L130 190V300H200"/><path d="M380 60H300L270 90V140"/><path d="M380 260H300L260 300V380"/><path d="M60 380V330L90 300H130"/><path d="M200 20V90"/><path d="M380 180H320L300 200"/></g>
+          <g class="t-live"><path d="M20 80H140L170 110H260"/><path d="M20 160H100L130 190V300H200"/><path d="M380 60H300L270 90V140"/><path d="M380 260H300L260 300V380"/></g>
+          <g class="pads"><circle cx="260" cy="110" r="5"/><circle cx="200" cy="300" r="5"/><circle cx="270" cy="140" r="5"/><circle cx="130" cy="300" r="5"/><circle cx="200" cy="90" r="5"/></g>
+        </svg>
+        <div class="chip"><img src="assets/logo/gear.png" alt="" id="heroGear"></div>
+        <div class="smd s1"></div><div class="smd s2"></div><div class="smd s3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS (sticky scrollytelling) -->
+  <section class="story" id="process">
+    <div class="story-stage wrap">
+      <div class="story-text">
+        <p class="mono accent" data-i18n="story.kicker">// how an invention is born</p>
+        <h2 data-i18n-html="story.title">From idea<br>to product</h2>
+        <ol class="steps" id="steps">
+          <li><span class="n">01</span><span><strong data-i18n="story.t1">Idea</strong><span data-i18n="story.d1">An everyday problem becomes a sketch in the notebook.</span></span></li>
+          <li><span class="n">02</span><span><strong data-i18n="story.t2">Circuit</strong><span data-i18n="story.d2">Microcontroller, sensors and traces routed on the board.</span></span></li>
+          <li><span class="n">03</span><span><strong data-i18n="story.t3">Code</strong><span data-i18n="story.d3">Firmware, app or web app: the brain of the project.</span></span></li>
+          <li><span class="n">04</span><span><strong data-i18n="story.t4">Product</strong><span data-i18n="story.d4">A 3D-printed case, testing, and the Barba Productions mark.</span></span></li>
+        </ol>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="scan"></div>
+        <svg viewBox="0 0 520 560" preserveAspectRatio="none" class="panel-traces">
+          <g class="pt-base"><path d="M0 110H150L190 150H260"/><path d="M520 110H370L330 150H260"/><path d="M0 330H130L170 290H230"/><path d="M520 330H390L350 290H290"/><path d="M260 0V110"/></g>
+          <g class="pt-live" id="panelLive"><path d="M0 110H150L190 150H260"/><path d="M520 110H370L330 150H260"/><path d="M0 330H130L170 290H230"/><path d="M520 330H390L350 290H290"/><path d="M260 0V110"/></g>
+        </svg>
+        <div class="code" id="code"><i></i><i></i><i></i><i></i><i></i></div>
+        <!-- the original logo, rebuilt from its own pieces -->
+        <div class="logo-build" id="logoBuild"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS (3D coverflow) -->
+  <section class="products" id="products">
+    <div class="wrap head-row">
+      <div>
+        <p class="mono accent">// main_products[6]</p>
+        <h2 data-i18n="products.title">Featured products</h2>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Products"></div>
+    </div>
+    <div class="flow" id="flow" aria-roledescription="carousel"></div>
+    <div class="wrap flow-ctrl">
+      <button type="button" class="round" id="prev" aria-label="Previous">‹</button>
+      <button type="button" class="round" id="next" aria-label="Next">›</button>
+    </div>
+  </section>
+
+  <!-- LAB (bento) -->
+  <section class="wrap lab" id="lab">
+    <p class="mono accent">// lab/</p>
+    <h2 data-i18n="lab.title">Other projects</h2>
+    <div class="bento">
+      <a class="tile big reveal" href="https://pixelfan.barbaproductions.com/pixelfan" target="_blank" rel="noopener">
+        <span class="mono accent" data-i18n="lab.pf.tag">web app · crowd</span>
+        <span><strong>PixelFan</strong><span data-i18n="lab.pf.d">Every phone becomes a pixel: synchronized light shows in the stands, joined by link or QR code.</span></span>
+      </a>
+      <a class="tile reveal" href="https://gymtimer.barbaproductions.com/" target="_blank" rel="noopener">
+        <span class="mono accent" data-i18n="lab.gt.tag">pwa · training</span>
+        <strong>GymTimer</strong>
+      </a>
+      <a class="tile reveal" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">
+        <span class="mono accent">arduino · leds</span>
+        <strong>Barba LED Clock</strong>
+      </a>
+      <a class="tile reveal" href="#lab">
+        <span class="mono accent">desktop</span>
+        <strong>Porkemon Desktop</strong>
+      </a>
+      <a class="tile reveal" href="https://pokemon.barbaproductions.com/index.html" target="_blank" rel="noopener">
+        <span class="mono accent">web</span>
+        <strong>Pokémon Desktop online</strong>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3D PRINT -->
+  <section class="wrap print" id="print">
+    <div class="print-text">
+      <p class="mono accent"><span data-i18n="print.kicker">// 3d_print · layer</span> <span id="layerTxt">14/14</span></p>
+      <h2 data-i18n="print.title">Printing while you scroll</h2>
+      <p class="lead" data-i18n="print.lead">Mounts, cases and parts from my projects, free to download.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="https://makerworld.com/en/@barba.prod" target="_blank" rel="noopener">MakerWorld ↗</a>
+        <a class="btn btn-line" href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables ↗</a>
+      </div>
+    </div>
+    <div class="printer" aria-hidden="true">
+      <div class="bed" id="bed"><img src="assets/logo/gear.png" alt="" class="bed-top" id="bedTop"></div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="insta" id="instagram">
+    <div class="wrap head-row">
+      <div>
+        <p class="mono accent">// instagram</p>
+        <h2 data-i18n="insta.title">Straight from the workbench</h2>
+      </div>
+      <a class="btn btn-line" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener" data-i18n="insta.follow">follow @barba.productions ↗</a>
+    </div>
+    <div class="rows" id="rows">
+      <div class="row" id="row1"></div>
+      <div class="row" id="row2"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <a class="plate plate-lg" href="#top"><img src="assets/logo/logo.png" alt="Barba Productions" width="1400" height="402"></a>
+    <nav class="foot-links mono" aria-label="Elsewhere">
+      <a href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://makerworld.com/en/@barba.prod" target="_blank" rel="noopener">MakerWorld</a>
+      <a href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables</a>
+      <a href="https://github.com/barba-productions" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p class="mono muted">© <span id="year">2026</span> Barba Productions · barbaproductions.com</p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
