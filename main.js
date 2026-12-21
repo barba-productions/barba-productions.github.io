@@ -21,8 +21,20 @@ const PRODUCTS = [
     en: { desc: 'Quiz about Brazilian Série A players: guess each player\'s club from photo, name, shirt number and position. Three lives and one skip.', cta: 'play now' },
     pt: { desc: 'Quiz dos jogadores do Brasileirão Série A: descubra o time de cada um pela foto, nome, camisa e posição. Três vidas e um pulo.', cta: 'jogar agora' } }
 ];
-// Instagram tiles: put images in assets/instagram/ and set img + the post url.
-const INSTAGRAM = Array.from({ length: 14 }, (_, i) => ({ img: '', url: 'https://www.instagram.com/barba.productions/' }));
+// Instagram tiles (Straight from the workbench): image in assets/instagram/, link to the post, label in EN/PT
+const INSTAGRAM = [
+  { img: 'barbadesktop.jpg', url: 'https://www.instagram.com/p/DZGkA16tCHY/', en: 'BarbaDesktop', pt: 'BarbaDesktop' },
+  { img: 'hud.jpg', url: 'https://www.instagram.com/p/Daox8SjDdCW/', en: 'Heads-up display', pt: 'Heads-up display' },
+  { img: 'porcodesktop.jpg', url: 'https://www.instagram.com/p/DUmTiveDWhd/', en: 'PorcoDesktop', pt: 'PorcoDesktop' },
+  { img: 'pingpong.jpg', url: 'https://www.instagram.com/p/DP9nkiejrUa/', en: 'Ping pong scoreboard', pt: 'Placar de ping pong' },
+  { img: 'clock3d.jpg', url: 'https://www.instagram.com/p/DJfiRRZty0X/', en: '3D-printed clock', pt: 'Relógio impresso em 3D' },
+  { img: 'weather.jpg', url: 'https://www.instagram.com/p/DIo9tXqP9Iq/', en: 'Wi-Fi weather station', pt: 'Estação meteorológica Wi-Fi' },
+  { img: 'coffee.jpg', url: 'https://www.instagram.com/p/C4S9Ei9M2YS/', en: 'Custom coffee stencils', pt: 'Moldes para café personalizado' },
+  { img: 'porcodesktop-app.jpg', url: 'https://www.instagram.com/p/DVXADJ1DQ1t/', en: 'PorcoDesktop app', pt: 'App do PorcoDesktop' },
+  { img: 'ledclock.jpg', url: 'https://www.instagram.com/p/DarSAy1Da19/', en: 'Barba LED Clock', pt: 'Barba LED Clock' },
+  { img: 'vesselwall.jpg', url: 'https://www.instagram.com/p/Db17CqAjbKU/', en: 'Vessel Wall', pt: 'Vessel Wall' },
+  { img: 'pillow.jpg', url: 'https://www.instagram.com/p/DfldobYDpdF/', en: 'Pillowcase clip', pt: 'Prendedor de fronha' }
+];
 // ──────────────────────────────────────────────────────────────
 
 (() => {
@@ -47,7 +59,7 @@ const INSTAGRAM = Array.from({ length: 14 }, (_, i) => ({ img: '', url: 'https:/
     document.querySelectorAll('[data-src-' + l + ']').forEach((im) => { im.src = im.getAttribute('data-src-' + l); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     try { localStorage.setItem('bp-lang', l); } catch (e) {}
-    buildCards(); renderFlow();
+    buildCards(); renderFlow(); buildInsta();
   }
   document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
@@ -117,12 +129,22 @@ const INSTAGRAM = Array.from({ length: 14 }, (_, i) => ({ img: '', url: 'https:/
   $('#bedTop').style.transform = 'translateZ(' + (N * 9 + 6) + 'px)';
 
   /* ---------- instagram rows ---------- */
-  INSTAGRAM.forEach((p, i) => {
-    const a = document.createElement('a');
-    a.className = 'post'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = p.img ? '<img src="' + p.img + '" alt="Instagram post ' + (i + 1) + '" loading="lazy">' : '@barba.productions';
-    (i < 7 ? $('#row1') : $('#row2')).appendChild(a);
-  });
+  // each row is repeated once so it never runs out while it drifts sideways
+  function buildInsta() {
+    const half = Math.ceil(INSTAGRAM.length / 2);
+    [[$('#row1'), INSTAGRAM.slice(0, half)], [$('#row2'), INSTAGRAM.slice(half)]].forEach(([row, items]) => {
+      row.innerHTML = '';
+      [0, 1].forEach((copy) => items.forEach((p) => {
+        const a = document.createElement('a');
+        a.className = 'post'; a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+        if (copy) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
+        const img = document.createElement('img');
+        img.src = 'assets/instagram/' + p.img; img.alt = copy ? '' : p[lang]; img.loading = 'lazy'; img.width = 440; img.height = 440;
+        const cap = document.createElement('span'); cap.className = 'cap mono'; cap.textContent = p[lang];
+        a.append(img, cap); row.appendChild(a);
+      }));
+    });
+  }
 
   /* ---------- reveal on view ---------- */
   const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
