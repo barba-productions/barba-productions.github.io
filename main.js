@@ -158,7 +158,7 @@ const INSTAGRAM = [
   const live = [...document.querySelectorAll('#panelLive path')];
   const code = [...document.querySelectorAll('#code i')];
   const board = $('#board'), chip = board.querySelector('.chip');
-  const printSec = $('#print'), rows = $('#rows'), row1 = $('#row1'), row2 = $('#row2');
+  const printSec = $('#print');
   const bar = $('#progress');
   let ticking = false;
 
@@ -196,12 +196,6 @@ const INSTAGRAM = [
     const top = clamp((pp - 0.85) / 0.15);
     $('#bedTop').style.opacity = top;
     $('#bedTop').style.transform = 'translateZ(' + (N * 9 + 6) + 'px) rotate(' + (1 - top) * 180 + 'deg)';
-
-    // instagram rows drift
-    const ir = rows.getBoundingClientRect();
-    const ip = still ? 0.5 : clamp((vh - ir.top) / (vh + ir.height));
-    row1.style.transform = 'translateX(' + -ip * 500 + 'px)';
-    row2.style.transform = 'translateX(' + (ip * 500 - 500) + 'px)';
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true });
