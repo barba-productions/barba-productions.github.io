@@ -58,7 +58,7 @@ window.I18N = {
     'lab.gt.d': 'Interval timer for HIIT, Tabata, yoga and stretching with a huge color-coded clock. Free, works offline and installs like an app.',
     'lab.gg.d': 'Runs the workouts you build in GymTimer on your Garmin watch: full-screen phase colors, progressive counters, vibration and beeps. Link it with a code.',
     'print.kicker': '// 3d_print · layer',
-    'print.title': 'Printing while you scroll',
+    'print.title': 'Fresh off the print bed',
     'print.lead': 'Mounts, cases and parts from my projects, free to download.',
     'insta.title': 'Straight from the workbench',
     'insta.follow': 'follow @barba.productions ↗'
@@ -120,7 +120,7 @@ window.I18N = {
     'lab.gt.d': 'Timer de intervalos para HIIT, Tabata, yoga e alongamento com um relógio gigante colorido. Gratuito, funciona offline e se instala como app.',
     'lab.gg.d': 'Roda no relógio Garmin os treinos que você monta no GymTimer: tela colorida por fase, contadores progressivos, vibração e bipes. A ligação é feita com um código.',
     'print.kicker': '// impressão_3d · camada',
-    'print.title': 'Imprimindo enquanto você rola',
+    'print.title': 'Direto da mesa de impressão',
     'print.lead': 'Suportes, cases e peças dos meus projetos, livres para baixar.',
     'insta.title': 'Direto da bancada',
     'insta.follow': 'seguir @barba.productions ↗'

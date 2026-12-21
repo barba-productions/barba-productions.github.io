@@ -120,25 +120,47 @@ const INSTAGRAM = [
 
   const storyProduct = $('#storyProduct');
 
-  /* ---------- 3D printer printing the B ---------- */
-  const pHead = $('#pHead'), pCar = $('#pCarriage'), pBed = $('#pBed'), pPart = $('#pPart'), pPct = $('#pPct'), pGlow = $('#pGlow');
-  const LAYERS = 150;
-  let printP = 1, sweepT = 0;
-  // the toolhead sweeps left-right over the part while it prints, then parks
-  function sweep(ts) {
-    const w = pPart.offsetWidth;
-    if (printP < 1 && !reduce.matches) {
-      sweepT = ts / 1000;
-      const x = Math.sin(sweepT * 7) * (w / 2) * 0.9;
-      pHead.style.transform = 'translateX(' + x + 'px)';
+  /* ---------- 3D printer printing the gear (simplified logo) ---------- */
+  // time-based, so it also plays where the page itself does not scroll (e.g. inside an app preview);
+  // it only runs while the printer is on screen
+  const pHead = $('#pHead'), pBed = $('#pBed'), pPart = $('#pPart'), pPct = $('#pPct'), pGlow = $('#pGlow');
+  const LAYERS = 150, PRINT_S = 10, HOLD_S = 2.5, FADE_S = 0.7;
+  let pVisible = false, pClock = 0, pLast = 0;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { pVisible = es[0].isIntersecting; }, { threshold: 0.25 }).observe($('.p1p'));
+  } else { pVisible = true; }
+  function drawPrinter(p, printing, fade) {
+    const ph = pPart.offsetHeight, w = pPart.offsetWidth;
+    pPart.style.clipPath = 'inset(' + (1 - p) * 100 + '% 0 0 0)';
+    pPart.style.marginTop = -ph + 'px';
+    pPart.style.opacity = fade;
+    pBed.style.transform = 'translateY(' + (p * ph) + 'px)';
+    const lay = Math.round(p * LAYERS);
+    $('#layerTxt').textContent = String(lay).padStart(3, '0') + '/' + LAYERS;
+    pPct.textContent = Math.round(p * 100) + '%';
+    if (printing) {
+      // nozzle follows the width of the gear at the current height (it is round)
+      const y = 1 - p, half = Math.sqrt(Math.max(0, 0.25 - Math.pow(y - 0.5, 2))) * w;
+      pHead.style.transform = 'translateX(' + Math.sin(pClock * 7) * Math.max(half, 6) * 0.9 + 'px)';
       pGlow.style.opacity = 0.9;
     } else {
       pHead.style.transform = 'translateX(' + (w * 0.95) + 'px)';   // parked
       pGlow.style.opacity = 0;
     }
-    requestAnimationFrame(sweep);
   }
-  requestAnimationFrame(sweep);
+  function printerLoop(ts) {
+    const dt = pLast ? Math.min((ts - pLast) / 1000, 0.1) : 0; pLast = ts;
+    if (reduce.matches) { drawPrinter(1, false, 1); }
+    else {
+      if (pVisible) pClock += dt;
+      const cyc = PRINT_S + HOLD_S + FADE_S, t = pClock % cyc;
+      if (t < PRINT_S) drawPrinter(t / PRINT_S, true, 1);
+      else if (t < PRINT_S + HOLD_S) drawPrinter(1, false, 1);
+      else drawPrinter(1, false, 1 - (t - PRINT_S - HOLD_S) / FADE_S);
+    }
+    requestAnimationFrame(printerLoop);
+  }
+  requestAnimationFrame(printerLoop);
 
   /* ---------- instagram rows ---------- */
   // each row is repeated once so it never runs out while it drifts sideways
@@ -170,7 +192,6 @@ const INSTAGRAM = [
   const live = [...document.querySelectorAll('#panelLive path')];
   const code = [...document.querySelectorAll('#code i')];
   const board = $('#board'), chip = board.querySelector('.chip');
-  const printSec = $('#print');
   const bar = $('#progress');
   let ticking = false;
 
@@ -199,15 +220,6 @@ const INSTAGRAM = [
     storyProduct.style.opacity = 0.06 + 0.94 * e;
     storyProduct.style.transform = 'perspective(700px) translateY(' + k * 90 + 'px) rotateY(' + k * -75 + 'deg) scale(' + (0.7 + 0.3 * e) + ')';
 
-    // 3D print: the bed lowers layer by layer as the B grows
-    const pr = printSec.getBoundingClientRect();
-    printP = still ? 1 : clamp((vh * 0.9 - pr.top) / (vh * 0.9));
-    const ph = pPart.offsetHeight, lay = Math.round(printP * LAYERS);
-    pPart.style.clipPath = 'inset(' + (1 - printP) * 100 + '% 0 0 0)';
-    pPart.style.marginTop = -ph + 'px';
-    pBed.style.transform = 'translateY(' + (printP * ph) + 'px)';
-    $('#layerTxt').textContent = String(lay).padStart(3, '0') + '/' + LAYERS;
-    pPct.textContent = Math.round(printP * 100) + '%';
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true });
