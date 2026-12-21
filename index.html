@@ -164,7 +164,7 @@
   <!-- 3D PRINT -->
   <section class="wrap print" id="print">
     <div class="print-text">
-      <p class="mono accent"><span data-i18n="print.kicker">// 3d_print · layer</span> <span id="layerTxt">14/14</span></p>
+      <p class="mono accent"><span data-i18n="print.kicker">// 3d_print · layer</span> <span id="layerTxt">150/150</span></p>
       <h2 data-i18n="print.title">Printing while you scroll</h2>
       <p class="lead" data-i18n="print.lead">Mounts, cases and parts from my projects, free to download.</p>
       <div class="cta">
@@ -172,8 +172,21 @@
         <a class="btn btn-line" href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables ↗</a>
       </div>
     </div>
-    <div class="printer" aria-hidden="true">
-      <div class="bed" id="bed"><img src="assets/logo/gear.png" alt="" class="bed-top" id="bedTop"></div>
+    <div class="printer-wrap" aria-hidden="true">
+      <!-- open-frame CoreXY printer (P1P style) printing the B of the logo -->
+      <div class="p1p">
+        <div class="spool"><i></i></div>
+        <div class="frame">
+          <div class="rail"></div>
+          <div class="head" id="pHead"><div class="carriage" id="pCarriage"><i class="fan"></i><i class="nozzle"></i><i class="glow" id="pGlow"></i></div></div>
+          <div class="zrod l"></div><div class="zrod r"></div>
+          <div class="bedz" id="pBed">
+            <div class="part" id="pPart"><img src="assets/logo/b-letter.png" alt="" width="463" height="438"><i class="lines"></i></div>
+            <div class="pbed"></div>
+          </div>
+        </div>
+        <div class="base"><span class="mono" id="pPct">100%</span></div>
+      </div>
     </div>
   </section>
 

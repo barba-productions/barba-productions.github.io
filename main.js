@@ -120,13 +120,25 @@ const INSTAGRAM = [
 
   const storyProduct = $('#storyProduct');
 
-  /* ---------- 3D print layers ---------- */
-  const bed = $('#bed'), N = 14;
-  const layers = Array.from({ length: N }, (_, i) => {
-    const d = document.createElement('div'); d.className = 'layer on'; d.style.transform = 'translateZ(' + i * 9 + 'px)';
-    bed.insertBefore(d, document.getElementById('bedTop')); return d;
-  });
-  $('#bedTop').style.transform = 'translateZ(' + (N * 9 + 6) + 'px)';
+  /* ---------- 3D printer printing the B ---------- */
+  const pHead = $('#pHead'), pCar = $('#pCarriage'), pBed = $('#pBed'), pPart = $('#pPart'), pPct = $('#pPct'), pGlow = $('#pGlow');
+  const LAYERS = 150;
+  let printP = 1, sweepT = 0;
+  // the toolhead sweeps left-right over the part while it prints, then parks
+  function sweep(ts) {
+    const w = pPart.offsetWidth;
+    if (printP < 1 && !reduce.matches) {
+      sweepT = ts / 1000;
+      const x = Math.sin(sweepT * 7) * (w / 2) * 0.9;
+      pHead.style.transform = 'translateX(' + x + 'px)';
+      pGlow.style.opacity = 0.9;
+    } else {
+      pHead.style.transform = 'translateX(' + (w * 0.95) + 'px)';   // parked
+      pGlow.style.opacity = 0;
+    }
+    requestAnimationFrame(sweep);
+  }
+  requestAnimationFrame(sweep);
 
   /* ---------- instagram rows ---------- */
   // each row is repeated once so it never runs out while it drifts sideways
@@ -187,15 +199,15 @@ const INSTAGRAM = [
     storyProduct.style.opacity = 0.06 + 0.94 * e;
     storyProduct.style.transform = 'perspective(700px) translateY(' + k * 90 + 'px) rotateY(' + k * -75 + 'deg) scale(' + (0.7 + 0.3 * e) + ')';
 
-    // 3D print
+    // 3D print: the bed lowers layer by layer as the B grows
     const pr = printSec.getBoundingClientRect();
-    const pp = still ? 1 : clamp((vh - pr.top) / (vh * 0.85));
-    const done = Math.round(pp * N);
-    layers.forEach((l, i) => l.classList.toggle('on', i < done));
-    $('#layerTxt').textContent = String(done).padStart(2, '0') + '/' + N;
-    const top = clamp((pp - 0.85) / 0.15);
-    $('#bedTop').style.opacity = top;
-    $('#bedTop').style.transform = 'translateZ(' + (N * 9 + 6) + 'px) rotate(' + (1 - top) * 180 + 'deg)';
+    printP = still ? 1 : clamp((vh * 0.9 - pr.top) / (vh * 0.9));
+    const ph = pPart.offsetHeight, lay = Math.round(printP * LAYERS);
+    pPart.style.clipPath = 'inset(' + (1 - printP) * 100 + '% 0 0 0)';
+    pPart.style.marginTop = -ph + 'px';
+    pBed.style.transform = 'translateY(' + (printP * ph) + 'px)';
+    $('#layerTxt').textContent = String(lay).padStart(3, '0') + '/' + LAYERS;
+    pPct.textContent = Math.round(printP * 100) + '%';
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true });
