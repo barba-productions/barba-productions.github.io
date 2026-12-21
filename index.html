@@ -30,6 +30,7 @@
     <nav class="links" aria-label="Main">
       <a href="#process" data-i18n="nav.process">./process</a>
       <a href="#products" data-i18n="nav.products">./products</a>
+      <a href="#porcodesktop">./porcodesktop</a>
       <a href="#lab" data-i18n="nav.lab">./lab</a>
       <a href="#print" data-i18n="nav.print">./3d-print</a>
     </nav>
@@ -84,7 +85,7 @@
           <li><span class="n">01</span><span><strong data-i18n="story.t1">Idea</strong><span data-i18n="story.d1">An everyday problem becomes a sketch in the notebook.</span></span></li>
           <li><span class="n">02</span><span><strong data-i18n="story.t2">Circuit</strong><span data-i18n="story.d2">Microcontroller, sensors and traces routed on the board.</span></span></li>
           <li><span class="n">03</span><span><strong data-i18n="story.t3">Code</strong><span data-i18n="story.d3">Firmware, app or web app: the brain of the project.</span></span></li>
-          <li><span class="n">04</span><span><strong data-i18n="story.t4">Product</strong><span data-i18n="story.d4">A 3D-printed case, testing, and the Barba Productions mark.</span></span></li>
+          <li><span class="n">04</span><span><strong data-i18n="story.t4">Product</strong><span data-i18n="story.d4">A 3D-printed case, real-world testing, and it ends up on someone's desk, like the PorcoDesktop.</span></span></li>
         </ol>
       </div>
       <div class="panel" aria-hidden="true">
@@ -94,8 +95,10 @@
           <g class="pt-live" id="panelLive"><path d="M0 110H150L190 150H260"/><path d="M520 110H370L330 150H260"/><path d="M0 330H130L170 290H230"/><path d="M520 330H390L350 290H290"/><path d="M260 0V110"/></g>
         </svg>
         <div class="code" id="code"><i></i><i></i><i></i><i></i><i></i></div>
-        <!-- the original logo, rebuilt from its own pieces -->
-        <div class="logo-build" id="logoBuild"></div>
+        <figure class="story-product" id="storyProduct">
+          <img src="assets/products/porcodesktop/feat-live.jpg" alt="PorcoDesktop in Live mode" width="238" height="238">
+          <figcaption class="mono">PorcoDesktop</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -113,6 +116,71 @@
     <div class="wrap flow-ctrl">
       <button type="button" class="round" id="prev" aria-label="Previous">‹</button>
       <button type="button" class="round" id="next" aria-label="Next">›</button>
+    </div>
+  </section>
+
+  <!-- PRODUCT SPOTLIGHT: PorcoDesktop -->
+  <section class="spot" id="porcodesktop">
+    <div class="wrap spot-top">
+      <div class="spot-text">
+        <p class="mono accent">// product_01 · PorcoDesktop</p>
+        <h2 data-i18n="pd.title">Never miss a Palmeiras match again.</h2>
+        <p class="lead" data-i18n="pd.lead">A connected desk clock made for people who live and breathe Palmeiras: it shows the date, the time and the next match with a countdown, and switches to Live mode when the ball starts rolling.</p>
+        <ul class="chips mono">
+          <li>Wi-Fi</li><li data-i18n="pd.chip2">touch screen</li><li data-i18n="pd.chip3">auto brightness</li><li data-i18n="pd.chip4">night mode</li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-solid" href="https://www.porcodesktop.com.br/como-comprar" target="_blank" rel="noopener" data-i18n="pd.buy">how to buy ↗</a>
+          <a class="btn btn-line" href="https://www.porcodesktop.com.br/" target="_blank" rel="noopener">porcodesktop.com.br ↗</a>
+        </div>
+        <p class="mono muted small" data-i18n="pd.where">Available in Brazil and the United States.</p>
+      </div>
+      <div class="spot-art" aria-hidden="true">
+        <div class="tilt" id="pdTilt"><img src="assets/products/porcodesktop/duo.jpg" alt="" width="239" height="231"></div>
+      </div>
+    </div>
+
+    <div class="wrap feats">
+      <article class="feat reveal"><img src="assets/products/porcodesktop/feat-datetime.jpg" alt="" loading="lazy" width="238" height="238">
+        <h3 data-i18n="pd.f1">Match dates and times</h3><p data-i18n="pd.f1d">Syncs on its own over the internet with the official fixture list. Nothing to set up.</p></article>
+      <article class="feat reveal"><img src="assets/products/porcodesktop/feat-countdown.jpg" alt="" loading="lazy" width="238" height="238">
+        <h3 data-i18n="pd.f2">Countdown</h3><p data-i18n="pd.f2d">Days, hours and minutes until kick-off, always in view.</p></article>
+      <article class="feat reveal"><img src="assets/products/porcodesktop/feat-tv.jpg" alt="" loading="lazy" width="238" height="238">
+        <h3 data-i18n="pd.f3">Where to watch</h3><p data-i18n="pd.f3d">Shows which TV channel is broadcasting the match.</p></article>
+      <article class="feat reveal"><img src="assets/products/porcodesktop/feat-live.jpg" alt="" loading="lazy" width="238" height="238">
+        <h3 data-i18n="pd.f4">Live match alert</h3><p data-i18n="pd.f4d">When the match starts, the screen switches to the club crest: time to cheer.</p></article>
+    </div>
+
+    <div class="wrap spot-more">
+      <div class="spot-list">
+        <h3 data-i18n="pd.ex">Made for the Palmeiras fan</h3>
+        <ul>
+          <li data-i18n="pd.e1">Always on Wi-Fi and synced with the official matches</li>
+          <li data-i18n="pd.e2">Touch screen to adjust brightness</li>
+          <li data-i18n="pd.e3">Date and time set by time zone and daylight saving</li>
+          <li data-i18n="pd.e4">Live mode: a cue to start cheering and follow the match</li>
+          <li data-i18n="pd.e5">Automatic brightness and a night mode to save energy</li>
+        </ul>
+      </div>
+      <div class="spot-app">
+        <h3 data-i18n="pd.app">Also works as an app</h3>
+        <p data-i18n="pd.appd">Owners can add the PorcoDesktop web app to their phone's home screen: full screen, its own icon, no app store needed.</p>
+        <div class="cta">
+          <a class="btn btn-line" href="https://www.porcodesktop.com.br/aplicativo" target="_blank" rel="noopener" data-i18n="pd.appbtn">about the app ↗</a>
+          <a class="btn btn-line" href="https://www.youtube.com/watch?v=Td7qc1uIC4Q" target="_blank" rel="noopener" data-i18n="pd.v1">▶ video 1</a>
+          <a class="btn btn-line" href="https://www.youtube.com/watch?v=bqCRBXNZAy8" target="_blank" rel="noopener" data-i18n="pd.v2">▶ video 2</a>
+        </div>
+        <p class="mono muted small"><a href="https://www.instagram.com/porcodesktop/" target="_blank" rel="noopener">@porcodesktop</a> · porcodesktop@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="gallery" id="pdGallery" aria-label="PorcoDesktop photos">
+      <img src="assets/products/porcodesktop/gallery-1.jpg" alt="PorcoDesktop on a desk next to pig figures" loading="lazy" width="384" height="241">
+      <img src="assets/products/porcodesktop/gallery-2.jpg" alt="PorcoDesktop next to Palmeiras mascots" loading="lazy" width="384" height="241">
+      <img src="assets/products/porcodesktop/gallery-3.jpg" alt="PorcoDesktop close-up showing the next match" loading="lazy" width="384" height="241">
+      <img src="assets/products/porcodesktop/gallery-4.jpg" alt="Green PorcoDesktop on a shelf" loading="lazy" width="384" height="241">
+      <img src="assets/products/porcodesktop/feat-countdown.jpg" alt="PorcoDesktop countdown" loading="lazy" width="238" height="238">
+      <img src="assets/products/porcodesktop/feat-tv.jpg" alt="PorcoDesktop on an office desk" loading="lazy" width="238" height="238">
     </div>
   </section>
 
