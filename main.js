@@ -40,7 +40,9 @@ const INSTAGRAM = [
 (() => {
   const $ = (s) => document.querySelector(s);
   const clamp = (v) => Math.max(0, Math.min(1, v));
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // "calm" mode: phones, tablets and anyone with Reduce Motion on get a still, swipeable page;
+  // desktop browsers get the full animated version
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 820px), (pointer: coarse)');
   let lang = 'en';
 
   /* ---------- language ---------- */
@@ -92,6 +94,12 @@ const INSTAGRAM = [
   function renderFlow() {
     const n = cards.length, narrow = window.innerWidth < 720;
     const step = narrow ? 230 : 330, depth = narrow ? 160 : 200;
+    if (reduce.matches) {
+      cards.forEach((c) => { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.pointerEvents = '';
+        c.removeAttribute('aria-hidden'); c.querySelectorAll('a').forEach((l) => l.removeAttribute('tabindex')); });
+      tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === active)));
+      return;
+    }
     cards.forEach((c, i) => {
       let d = i - active; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
       const ad = Math.abs(d);
@@ -104,7 +112,10 @@ const INSTAGRAM = [
     });
     tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === active)));
   }
-  function go(i) { active = (i + cards.length) % cards.length; renderFlow(); restart(); }
+  function go(i) {
+    active = (i + cards.length) % cards.length; renderFlow(); restart();
+    if (reduce.matches && cards[active]) flow.scrollTo({ left: cards[active].offsetLeft - flow.offsetLeft - 16, behavior: 'auto' });
+  }
   function restart() { clearInterval(timer); if (!reduce.matches) timer = setInterval(() => go(active + 1), 5000); }
   $('#prev').addEventListener('click', () => go(active - 1));
   $('#next').addEventListener('click', () => go(active + 1));
@@ -224,7 +235,7 @@ const INSTAGRAM = [
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', () => { renderFlow(); onScroll(); });
-  reduce.addEventListener('change', () => { restart(); onScroll(); });
+  reduce.addEventListener('change', () => { renderFlow(); restart(); onScroll(); });
 
   $('#year').textContent = new Date().getFullYear();
   setLang(pickLang());

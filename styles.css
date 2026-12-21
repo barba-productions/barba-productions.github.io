@@ -188,10 +188,22 @@ a.mini:hover{color:var(--text);border-color:var(--accent);box-shadow:0 20px 40px
   .card{width:300px;margin-left:-150px;height:470px}
   .post{width:170px;height:170px}
 }
-@media (prefers-reduced-motion:reduce){
+/* calm mode: phones, tablets and Reduce Motion: nothing moves, lists swipe */
+@media (prefers-reduced-motion:reduce),(max-width:820px),(pointer:coarse){
   html{scroll-behavior:auto}
   .cursor,.t-live path,.scan,.row{animation:none}
-  .rows{overflow-x:auto}
-  .card,.tile,.js .reveal{transition:none}
+  .card,.tile,.mini,.js .reveal{transition:none}
   .js .reveal{opacity:1;transform:none}
+  .board{transform:rotateX(55deg) rotateZ(-35deg) !important}
+  .story{height:auto} .story-stage{position:relative;top:0}
+  /* products: horizontal swipe list instead of the 3D coverflow */
+  .flow{height:auto;perspective:none;overflow-x:auto;overflow-y:hidden;display:flex;gap:16px;padding:10px 24px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .card{position:relative;left:auto;top:auto;margin:0;flex:0 0 min(82vw,360px);height:auto;min-height:460px;scroll-snap-align:center;box-shadow:none}
+  .flow-ctrl{display:none}
+  /* instagram: one swipeable row each, no duplicates */
+  .rows{overflow:visible}
+  .row{width:auto;overflow-x:auto;padding:0 24px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .post{scroll-snap-align:start}
+  .post[aria-hidden="true"]{display:none}
+  .post:hover img,.p1p{transform:none}
 }
