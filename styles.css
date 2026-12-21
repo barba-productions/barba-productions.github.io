@@ -133,6 +133,30 @@ h2{font-size:clamp(32px,4vw,46px);line-height:1.1}
 .gallery{display:flex;gap:14px;margin-top:40px;width:max-content;padding:0 24px}
 .gallery img{height:220px;width:auto;border-radius:10px;border:1px solid var(--line);flex:none}
 
+/* spotlight variants */
+.spot.alt .spot-top{flex-direction:row-reverse}
+.round-tilt{border-radius:50%;padding:10px;width:min(380px,80vw);background:#fff}
+.round-tilt img{border-radius:50%}
+.wide-tilt{width:100%;max-width:760px;flex:2 1 520px}
+.duo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:70px;perspective:1000px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pcard-media{display:flex;gap:10px;align-items:stretch;margin-bottom:6px}
+.pcard-media img{height:170px;width:170px;object-fit:cover;border-radius:10px;background:#000}
+.pcard-media img.wide{width:auto;flex:1;min-width:0;object-fit:cover}
+.pcard p.mono{font-size:13px;margin:4px 0 0}
+.pcard h3{font-size:26px}
+.pcard ul{margin:0 0 8px;padding-left:20px;color:var(--muted);line-height:1.7;flex:1}
+.pcard .btn{align-self:flex-start}
+.pf-logo{width:220px;height:auto;display:block;margin-bottom:8px}
+.pixgrid{display:grid;grid-template-columns:repeat(22,1fr);gap:4px;width:min(440px,86vw);padding:16px;background:#050F10;border:1px solid var(--line2);border-radius:12px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5);transform:perspective(900px) rotateX(18deg)}
+.pixgrid i{display:block;aspect-ratio:1;border-radius:2px;background:#12292A;transition:background-color .25s,box-shadow .25s}
+.pf-strip{display:block;width:100%;max-width:900px;height:auto;margin:60px auto 0;border-radius:10px}
+.pf-how{display:flex;flex-wrap:wrap;gap:36px;align-items:center;margin-top:50px;perspective:1100px}
+.pf-steps{flex:1 1 300px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pf-steps li{display:flex;gap:14px;align-items:flex-start;color:var(--muted);line-height:1.55}
+.pf-steps b{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+
 /* LAB */
 .lab{padding-top:70px;padding-bottom:70px}
 .lab h2{margin:8px 0 32px}
@@ -186,7 +210,9 @@ h2{font-size:clamp(32px,4vw,46px);line-height:1.1}
   .tile.big{grid-column:auto}
   .post{width:160px;height:160px}
   .gallery img{height:160px}
-  .tilt{transform:none}
+  .tilt{transform:none !important}
+  .pcard-media img{height:120px;width:120px}
+  .spot.alt .spot-top{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

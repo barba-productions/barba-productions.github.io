@@ -5,12 +5,12 @@ const PRODUCTS = [
   { mono: 'PD', chip: 'Wi-Fi · touch', name: 'PorcoDesktop', url: '#porcodesktop', img: 'assets/products/porcodesktop/duo.jpg',
     en: { desc: 'Connected desk clock with the next Palmeiras match and a countdown; at kick-off it switches to Live mode.', cta: 'see details' },
     pt: { desc: 'Relógio de mesa conectado com o próximo jogo do Palmeiras e contagem regressiva; no apito inicial entra no modo Ao Vivo.', cta: 'ver detalhes' } },
-  { mono: 'PW', chip: 'Connect IQ · face', name: 'PorcoWatch Face', url: 'https://apps.garmin.com/apps/89e8af4c-15e0-4471-a57f-890258f73c90', img: '',
-    en: { desc: 'Free Garmin watch face with the next match at its centre, countdown, weather, battery and a LIVE indicator.', cta: 'Garmin Connect IQ' },
-    pt: { desc: 'Mostrador Garmin gratuito com o próximo jogo no centro, contagem, clima, bateria e indicador AO VIVO.', cta: 'Garmin Connect IQ' } },
-  { mono: 'PA', chip: 'Connect IQ · app', name: 'PorcoWatch App', url: 'https://apps.garmin.com/apps/f8e633ad-e267-436f-849a-220fd850f214', img: '',
-    en: { desc: 'Garmin watch app that goes with the PorcoWatch face.', cta: 'Garmin Connect IQ' },
-    pt: { desc: 'App para relógios Garmin que acompanha o mostrador PorcoWatch.', cta: 'Garmin Connect IQ' } },
+  { mono: 'PW', chip: 'Connect IQ · face', name: 'PorcoWatch Face', url: '#porcowatch', img: 'assets/products/porcowatch/face-active.jpg',
+    en: { desc: 'Free Garmin watch face with the next match at its centre, countdown, weather, battery and a LIVE indicator.', cta: 'see details' },
+    pt: { desc: 'Mostrador Garmin gratuito com o próximo jogo no centro, contagem, clima, bateria e indicador AO VIVO.', cta: 'ver detalhes' } },
+  { mono: 'PA', chip: 'Connect IQ · app', name: 'PorcoWatch App', url: '#porcowatch', img: 'assets/products/porcowatch/app-live.jpg',
+    en: { desc: 'Free Garmin app with a countdown to the next Palmeiras match, an AO VIVO screen and complications for FaceIt.', cta: 'see details' },
+    pt: { desc: 'App Garmin gratuito com contagem regressiva para o próximo jogo do Palmeiras, tela AO VIVO e complicações para o FaceIt.', cta: 'ver detalhes' } },
   { mono: 'VW', chip: 'ESP32 · AIS', name: 'Vessel Wall', url: '#products', img: '',
     en: { desc: 'Wall display showing the ships around you in real time, from AIS data.', cta: 'see project' },
     pt: { desc: 'Display de parede com os navios ao redor em tempo real, a partir de dados AIS.', cta: 'ver projeto' } },
@@ -44,6 +44,7 @@ const INSTAGRAM = Array.from({ length: 14 }, (_, i) => ({ img: '', url: 'https:/
     const md = document.querySelector('meta[name="description"]'); if (md) md.content = T['meta.desc'];
     document.querySelectorAll('[data-i18n]').forEach((el) => { const v = T[el.dataset.i18n]; if (v) el.textContent = v; });
     document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = T[el.dataset.i18nHtml]; if (v) el.innerHTML = v; });
+    document.querySelectorAll('[data-src-' + l + ']').forEach((im) => { im.src = im.getAttribute('data-src-' + l); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     try { localStorage.setItem('bp-lang', l); } catch (e) {}
     buildCards(); renderFlow();
@@ -104,6 +105,18 @@ const INSTAGRAM = Array.from({ length: 14 }, (_, i) => ({ img: '', url: 'https:/
   flow.addEventListener('pointerdown', (e) => { sx = e.clientX; });
   flow.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); });
   document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : restart());
+
+  /* ---------- PixelFan demo grid: a heart in the PixelFan colours ---------- */
+  const pix = $('#pixgrid'), GW = 22, GH = 13, PAL = ['#0A84FF', '#7CBB00', '#FFB900', '#FF5A00'];
+  const pixels = [];
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    const nx = (x - (GW - 1) / 2) / 7.2, ny = -(y - GH / 2 + 1) / 6.2;
+    const v = Math.pow(nx * nx + ny * ny - 1, 3) - nx * nx * Math.pow(ny, 3);   // heart curve
+    const on = v <= 0, el = document.createElement('i');
+    pix.appendChild(el);
+    pixels.push({ el, on, c: PAL[Math.floor((x / GW) * 4)], t: ((x * 7 + y * 13) % 23) / 23 });
+  }
+  const tilts = [...document.querySelectorAll('[data-tilt]')];
 
   const storyProduct = $('#storyProduct'), pdTilt = $('#pdTilt'), pdGallery = $('#pdGallery'), spot = $('#porcodesktop');
 
@@ -169,6 +182,20 @@ const INSTAGRAM = Array.from({ length: 14 }, (_, i) => ({ img: '', url: 'https:/
     const sp = still ? 0.5 : clamp((vh - sr.top) / (vh + sr.height));
     if (window.innerWidth >= 720) pdTilt.style.transform = 'rotateY(' + (-24 + sp * 30) + 'deg) rotateX(' + (8 - sp * 8) + 'deg)';
     pdGallery.style.transform = 'translateX(' + (still ? 0 : -sp * Math.max(0, pdGallery.scrollWidth - window.innerWidth + 48)) + 'px)';
+
+    // generic tilts on spotlights
+    if (window.innerWidth >= 720) tilts.forEach((el) => {
+      const r2 = el.getBoundingClientRect(), tp = still ? 0.5 : clamp((vh - r2.top) / (vh + r2.height));
+      el.style.transform = 'rotateY(' + (18 - tp * 30) + 'deg) rotateX(' + (8 - tp * 10) + 'deg)';
+    });
+    // PixelFan grid "goes live" as you scroll
+    const gr = pix.getBoundingClientRect();
+    const gp = still ? 1 : clamp((vh - gr.top) / (vh * 0.75));
+    pixels.forEach((p) => {
+      const lit = p.on && p.t < gp * 1.05;
+      p.el.style.backgroundColor = lit ? p.c : '';
+      p.el.style.boxShadow = lit ? '0 0 8px ' + p.c : '';
+    });
 
     // 3D print
     const pr = printSec.getBoundingClientRect();
