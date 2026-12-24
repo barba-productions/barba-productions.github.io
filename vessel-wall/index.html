@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vessel Wall — Live AIS on an LED wall display</title>
+<meta name="description" content="Vessel Wall is a Wi-Fi LED display that shows the ships you care about in real time: name, distance, city, speed and course, from live AIS data.">
+<meta name="theme-color" content="#0B1E33">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Vessel Wall — Live AIS on your wall">
+<meta property="og:description" content="The ships you care about, live on an LED display.">
+<meta property="og:image" content="https://barbaproductions.com/vessel-wall/assets/og-image.jpg">
+<meta property="og:url" content="https://barbaproductions.com/vessel-wall/">
+<style>
+:root{
+  --background:#061725;--panel:#19354D;--input-background:#0D2436;--accent:#28D2F5;
+  --text-primary:#F0F6FC;--text-secondary:#92B4CE;--success:#48E878;--warning:#FFBC28;
+  --alarm:#FF5252;--line:#31546d;--navy:#0B1E33;--pink:#E0478F;--dot:#1A4366;
+  --shadow:0 12px 30px rgba(0,0,0,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;background:#061725}
+body{margin:0;font-family:Bahnschrift,'DIN Alternate','Segoe UI',sans-serif;color:var(--text-primary);
+  background:linear-gradient(145deg,#04111c 0%,var(--background) 48%,#09243a 100%);background-attachment:fixed;
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(circle,rgba(26,67,102,.55) 1px,transparent 1.4px);background-size:22px 22px}
+main,header,footer{position:relative;z-index:1}
+a{color:var(--accent)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:0}
+.kicker{color:var(--accent);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin:0 0 12px}
+.lead{color:var(--text-secondary);font-size:1.12rem;max-width:58ch}
+
+/* buttons copied from the settings page */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);border:1px solid var(--accent);
+  border-radius:7px;color:#00141d;cursor:pointer;font:inherit;font-weight:800;min-height:48px;padding:11px 20px;text-decoration:none}
+.button.secondary{background:transparent;color:var(--accent)}
+.button:hover{filter:brightness(1.08)}
+
+/* nav */
+.topbar{position:sticky;top:8px;z-index:20;margin:8px auto 0;max-width:1120px;padding:0 12px}
+.tabs{display:flex;align-items:center;gap:6px;background:rgba(6,23,37,.94);border:1px solid var(--line);border-radius:8px;
+  padding:6px 6px 6px 10px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.tabs .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-primary);font-weight:800;margin-right:auto}
+.tabs .brand img{width:34px;height:34px}
+.tabs nav{display:flex;gap:4px;overflow-x:auto}
+.tabs nav a{color:var(--text-secondary);text-decoration:none;padding:9px 12px;border-radius:6px;white-space:nowrap;font-weight:700}
+.tabs nav a:hover{background:var(--accent);color:#00141d}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-left:4px}
+.lang button{background:transparent;border:0;color:var(--text-secondary);font:inherit;font-weight:800;padding:8px 10px;cursor:pointer;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#00141d}
+.tabs .button{min-height:40px;padding:7px 14px;margin-left:4px}
+
+/* hero */
+.hero{padding:70px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
+.hero-logo{width:min(520px,100%);margin:0 0 26px;border-radius:12px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.5rem);margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid var(--line);background:rgba(13,36,54,.72);border-radius:999px;padding:6px 12px;color:var(--text-secondary);font-size:.88rem;font-weight:650}
+.badge b{color:var(--success)}
+
+/* LED device */
+.device{position:relative;background:linear-gradient(160deg,#3a3633,#1c1a19);border-radius:16px;padding:14px;
+  box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);transition:background .4s}
+.device.wood{background:
+  repeating-linear-gradient(96deg,rgba(60,30,10,.18) 0 3px,transparent 3px 9px,rgba(255,220,170,.08) 9px 11px,transparent 11px 19px),
+  linear-gradient(160deg,#b8814e,#8a5a32 55%,#6e4423)}
+.device.black{background:linear-gradient(160deg,#2b2b2d,#0d0d0e)}
+.device.white{background:linear-gradient(160deg,#f7f7f5,#d9dbdc);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.device canvas{display:block;width:100%;height:auto;border-radius:6px;background:#05080b;image-rendering:auto}
+.device-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.swatches{display:flex;gap:8px;align-items:center;color:var(--text-secondary);font-size:.86rem;font-weight:650}
+.swatches button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.swatches button[data-case=wood]{background:linear-gradient(160deg,#b8814e,#6e4423)}
+.swatches button[data-case=black]{background:#151516;border-color:#3a3a3c}
+.swatches button[data-case=white]{background:#f2f2f0}
+.swatches button[aria-pressed="true"]{border-color:var(--background);box-shadow:0 0 0 2px var(--accent)}
+.dots-nav{display:flex;gap:6px}
+.dots-nav button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots-nav button[aria-current="true"]{background:var(--accent)}
+
+/* panels / fieldsets look */
+section{padding:64px 0}
+.section-head{max-width:720px;margin-bottom:30px}
+.section-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:10px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:22px;
+  background:linear-gradient(160deg,rgba(25,53,77,.98),rgba(17,43,63,.98));box-shadow:var(--shadow)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature .ico{width:44px;height:44px;border-radius:10px;background:var(--input-background);border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--accent);margin-bottom:14px}
+.feature h3{font-size:1.12rem;margin-bottom:6px}
+.feature p{color:var(--text-secondary);margin:0;font-size:.97rem}
+
+/* photo band */
+.photo-band{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center}
+.photo-band figure img{width:100%;height:auto}
+.photo-band figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.photo-band figcaption{background:var(--input-background);color:var(--text-secondary);font-size:.88rem;padding:10px 14px}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-top:22px}
+.readout dt{color:var(--accent);font-weight:800;font-family:'Consolas','Courier New',monospace}
+.readout dd{margin:0;color:var(--text-secondary)}
+
+/* settings mock (same styles as vessel-wall.local/settings) */
+.settings-split{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:start}
+.settings-split>*,.hero-grid>*,.photo-band>*{min-width:0}
+.kicker{overflow-wrap:anywhere}
+.mock{border:1px solid var(--line);border-radius:12px;background:var(--background);padding:14px;box-shadow:0 26px 50px rgba(0,0,0,.4)}
+.mock-bar{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.mock-bar span{margin-left:10px;flex:1;background:var(--input-background);border:1px solid var(--line);border-radius:6px;
+  padding:4px 10px;color:var(--text-secondary);font-size:.8rem;font-family:'Consolas',monospace}
+.masthead{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.masthead img{width:40px;height:40px}
+.masthead h4{margin:0;font-size:1.25rem}
+.masthead p{margin:0;color:var(--text-secondary);font-size:.85rem}
+.mtabs{display:flex;gap:6px;overflow-x:auto;background:rgba(6,23,37,.94);border:1px solid var(--line);border-radius:8px;padding:5px;margin-bottom:10px}
+.mtabs b{color:var(--text-secondary);padding:7px 10px;border-radius:6px;white-space:nowrap;font-size:.88rem}
+.mtabs b:first-child{background:var(--accent);color:#00141d}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:14px;background:linear-gradient(160deg,rgba(25,53,77,.98),rgba(17,43,63,.98))}
+legend{color:var(--accent);font-weight:800;padding:0 8px}
+.mrow{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:8px;padding:8px 0;border-top:1px solid rgba(146,180,206,.16)}
+.mrow:first-of-type{border-top:0}
+.mlabel{display:flex;flex-direction:column;gap:5px;color:var(--text-secondary);font-weight:650;font-size:.8rem}
+.minput{background:var(--input-background);border:1px solid var(--line);border-radius:6px;color:var(--text-primary);padding:8px 10px;font-size:.9rem;min-height:38px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.status{border-left:4px solid var(--success);background:rgba(13,36,54,.72);border-radius:6px;padding:9px 12px;color:var(--success);font-size:.88rem;margin-top:8px}
+.metric{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;color:var(--text-secondary);font-size:.9rem}
+.metric strong{color:var(--accent)}
+.checklist{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.checklist li{display:flex;gap:12px;color:var(--text-secondary)}
+.checklist li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:5px;background:var(--success);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.checklist b{color:var(--text-primary)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;top:18px;left:22px;
+  color:var(--accent);font-weight:800;font-size:1.6rem;font-family:'Consolas','Courier New',monospace}
+.step h3{font-size:1.12rem;margin-bottom:6px}
+.step p{color:var(--text-secondary);margin:0}
+.step code{color:var(--accent);background:var(--input-background);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.88em;word-break:break-all}
+
+/* audience */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--line);background:var(--input-background);border-radius:8px;padding:12px 16px;font-weight:700}
+.chip span{display:block;color:var(--text-secondary);font-weight:500;font-size:.9rem}
+
+/* specs */
+.specs{width:100%;border-collapse:collapse}
+.specs th,.specs td{text-align:left;padding:13px 4px;border-top:1px solid var(--line);vertical-align:top}
+.specs tr:first-child th,.specs tr:first-child td{border-top:0}
+.specs th{color:var(--text-secondary);font-weight:650;width:38%}
+.specs td{font-weight:700}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:8px;background:rgba(13,36,54,.72);margin:10px 0}
+summary{cursor:pointer;padding:16px 18px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 16px;color:var(--text-secondary)}
+
+/* final cta */
+.final{text-align:center;padding:56px 26px}
+.final img{width:96px;height:96px;margin:0 auto 18px;border-radius:20px;box-shadow:var(--shadow)}
+.final h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:10px}
+.final .lead{margin:0 auto}
+.final .cta-row{justify-content:center}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0 40px;color:var(--text-secondary);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.plate{background:#f4f6f8;border-radius:10px;padding:8px 14px;display:inline-flex}
+.plate img{height:42px;width:auto}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* reveal (desktop only) */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid,.photo-band,.settings-split{grid-template-columns:1fr}
+  .grid3,.steps{grid-template-columns:1fr 1fr}
+  .tabs nav{display:none}
+  .hero{padding-top:40px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .grid3,.steps{grid-template-columns:1fr}
+  .tabs .brand span{display:none}
+  .mrow{grid-template-columns:1fr}
+  section{padding:46px 0}
+  .cta-row .button{flex:1}
+}
+/* calm mode: phones, tablets, Reduce Motion */
+@media (prefers-reduced-motion:reduce),(max-width:820px),(pointer:coarse){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tabs">
+    <a class="brand" href="#top"><img src="assets/icon-full.svg" alt=""><span>Vessel Wall</span></a>
+    <nav>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#settings" data-i18n="nav.settings">Settings</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#specs" data-i18n="nav.specs">Specs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="button" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener" data-i18n="cta.short">Get yours</a>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <img class="hero-logo" src="assets/logo-horizontal.svg" alt="Vessel Wall — Live AIS · LED Matrix">
+        <h1 data-i18n-html="hero.title">The ships you care about, <em>live on your wall.</em></h1>
+        <p class="lead" data-i18n="hero.lead">Vessel Wall is a bright LED display that follows your boats in real time. Name, distance, city, speed and course, straight from live AIS data. No app, no subscription screen, no phone in your hand.</p>
+        <div class="cta-row">
+          <a class="button" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener" data-i18n="cta.order">Order your Vessel Wall</a>
+          <a class="button secondary" href="#features" data-i18n="cta.more">See what it does</a>
+        </div>
+        <div class="badges">
+          <span class="badge"><b>●</b> <span data-i18n="badge.live">Live AIS data</span></span>
+          <span class="badge" data-i18n="badge.vessels">5 vessels (more on request)</span>
+          <span class="badge" data-i18n="badge.wifi">Wi-Fi · set up in minutes</span>
+        </div>
+      </div>
+      <div>
+        <div class="device wood" id="device" aria-label="Animated Vessel Wall display">
+          <canvas id="led" width="1024" height="512" role="img" aria-label="LED matrix showing a vessel name, distance, location, speed and course"></canvas>
+        </div>
+        <div class="device-foot">
+          <div class="swatches" role="group" aria-label="Case finish">
+            <span data-i18n="demo.case">Case</span>
+            <button type="button" data-case="wood" aria-pressed="true" aria-label="Wood" title="Wood"></button>
+            <button type="button" data-case="black" aria-pressed="false" aria-label="Black" title="Black"></button>
+            <button type="button" data-case="white" aria-pressed="false" aria-label="White" title="White"></button>
+            <span id="caseName" data-i18n="case.wood">Wood</span>
+          </div>
+          <div class="dots-nav" id="dotsNav" aria-label="Vessels"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">// features</p>
+        <h2 data-i18n="feat.title">Everything you want to know, at a glance.</h2>
+        <p class="lead" data-i18n="feat.lead">Vessel Wall rotates through your fleet and shows what matters, readable from across the room.</p>
+      </div>
+      <div class="grid3">
+        <article class="panel feature reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M5 15l1-5h12l1 5"/><path d="M12 10V4l4 3"/></svg></div>
+          <h3 data-i18n="f1.t">Your fleet, by MMSI</h3>
+          <p data-i18n="f1.d">Follow 5 vessels by MMSI (more on request) and give each one your own display name and a short description, like "Motor Yacht" or "Dad's boat".</p>
+        </article>
+        <article class="panel feature reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></div>
+          <h3 data-i18n="f2.t">Live AIS data</h3>
+          <p data-i18n="f2.d">Real positions from the AIS network, and each vessel shows how long ago it last reported, so you always know how fresh the data is.</p>
+        </article>
+        <article class="panel feature reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <h3 data-i18n="f3.t">Distance and city</h3>
+          <p data-i18n="f3.d">See how far each boat is from you and which city it's near. Out at sea? The display simply says "Offshore".</p>
+        </article>
+        <article class="panel feature reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+          <h3 data-i18n="f4.t">Speed and course</h3>
+          <p data-i18n="f4.d">Speed over ground and course over ground on the same line, in knots, km/h or mph. Distances in nautical miles, km or miles.</p>
+        </article>
+        <article class="panel feature reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M7 9h4M7 13h10"/></svg></div>
+          <h3 data-i18n="f5.t">Make it yours</h3>
+          <p data-i18n="f5.d">Pick a wood, black or white case, then set brightness, rotation time (5 s to 10 min), units and date and time format.</p>
+        </article>
+        <article class="panel feature reveal">
+          <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+          <h3 data-i18n="f6.t">Always up to date</h3>
+          <p data-i18n="f6.d">New firmware installs over Wi-Fi from the settings page, with one click and your confirmation. Your vessels and settings stay in place.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO -->
+  <section>
+    <div class="wrap photo-band">
+      <figure class="reveal">
+        <img src="assets/photo-desk.jpg" alt="Vessel Wall on a desk showing the vessel Lightning: distance 1211 mi, location Boston, speed 0 kn, course 270, Motor Yacht" width="440" height="440" loading="lazy">
+        <figcaption data-i18n="photo.cap">Vessel Wall on the bench, tracking "Lightning" in Boston.</figcaption>
+      </figure>
+      <div class="reveal">
+        <p class="kicker">// 128 × 64 LED matrix</p>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:12px" data-i18n="photo.title">One glance tells the whole story.</h2>
+        <p class="lead" data-i18n="photo.lead">Every screen is laid out like a bridge readout: big name on top, the details below.</p>
+        <dl class="readout">
+          <dt>Lightning</dt><dd data-i18n="r.name">Your name for the vessel. Long names scroll.</dd>
+          <dt>Dist.</dt><dd data-i18n="r.dist">Distance from your home, office or marina.</dd>
+          <dt>Loc.</dt><dd data-i18n="r.loc">The nearest city, or "Offshore".</dd>
+          <dt>SoG / CoG</dt><dd data-i18n="r.sog">Speed and course over ground.</dd>
+          <dt>Motor Yacht</dt><dd data-i18n="r.desc">Your own note (up to 20 characters), alternating with the time of the last AIS report.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settings">
+    <div class="wrap settings-split">
+      <div class="reveal">
+        <p class="kicker">// vessel-wall.local/settings</p>
+        <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:10px" data-i18n="set.title">Set up from any browser. No app needed.</h2>
+        <p class="lead" data-i18n="set.lead">Vessel Wall hosts its own settings page on your network. Open it from your phone, tablet or computer.</p>
+        <ul class="checklist">
+          <li><span data-i18n-html="set.c1"><b>Vessels:</b> add, rename and describe each boat, or import them all at once from a CSV file.</span></li>
+          <li><span data-i18n-html="set.c2"><b>Position:</b> enter your latitude and longitude so distances are measured from where you are.</span></li>
+          <li><span data-i18n-html="set.c3"><b>Display:</b> brightness, units, rotation interval and date/time format.</span></li>
+          <li><span data-i18n-html="set.c4"><b>System:</b> check for new firmware and install it wirelessly.</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>http://vessel-wall.local/settings</span></div>
+        <div class="masthead"><img src="assets/icon-full.svg" alt=""><div><h4>Vessel Wall</h4><p data-i18n="mock.by">Bridge settings</p></div></div>
+        <div class="mtabs"><b data-i18n="mock.vessels">Vessels</b><b>AIS</b><b data-i18n="mock.position">Position</b><b data-i18n="mock.display">Display</b><b data-i18n="mock.system">System</b></div>
+        <fieldset>
+          <legend data-i18n="mock.vessels">Vessels</legend>
+          <div class="mrow">
+            <div class="mlabel">MMSI 1<div class="minput">367 012 345</div></div>
+            <div class="mlabel"><span data-i18n="mock.name">Display name</span><div class="minput">Lightning</div></div>
+            <div class="mlabel"><span data-i18n="mock.desc">Description</span><div class="minput">Motor Yacht</div></div>
+          </div>
+          <div class="mrow">
+            <div class="mlabel">MMSI 2<div class="minput">710 004 561</div></div>
+            <div class="mlabel"><span data-i18n="mock.name">Display name</span><div class="minput">Sea Breeze</div></div>
+            <div class="mlabel"><span data-i18n="mock.desc">Description</span><div class="minput">Sailboat</div></div>
+          </div>
+          <div class="metric"><span data-i18n="mock.count">Vessels configured</span><strong>2 / 5</strong></div>
+        </fieldset>
+        <div class="status" data-i18n="mock.status">AIS connection valid</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">// how_it_works</p>
+        <h2 data-i18n="how.title">On your wall in three steps.</h2>
+      </div>
+      <div class="steps">
+        <article class="panel step reveal">
+          <h3 data-i18n="s1.t">Plug it in</h3>
+          <p data-i18n-html="s1.d">On first start, join the <code>VESSEL-WALL</code> Wi-Fi network and pick your home Wi-Fi.</p>
+        </article>
+        <article class="panel step reveal">
+          <h3 data-i18n="s2.t">Tell it where you are</h3>
+          <p data-i18n-html="s2.d">Open <code>vessel-wall.local/settings</code> and enter your location. The time zone is detected automatically.</p>
+        </article>
+        <article class="panel step reveal">
+          <h3 data-i18n="s3.t">Add your vessels</h3>
+          <p data-i18n="s3.d">Type the MMSI numbers, save, and watch your fleet come to life on the display.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">// made_for</p>
+        <h2 data-i18n="aud.title">For everyone with someone out on the water.</h2>
+      </div>
+      <div class="chips reveal">
+        <div class="chip" data-i18n-html="a1">Boat owners<span>Know where your boat is, from your living room.</span></div>
+        <div class="chip" data-i18n-html="a2">Captains &amp; crew families<span>Follow the voyage of someone you love.</span></div>
+        <div class="chip" data-i18n-html="a3">Yacht offices &amp; marinas<span>A live fleet board for the front desk.</span></div>
+        <div class="chip" data-i18n-html="a4">Ship spotters<span>Your favorite vessels, always on.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="specs">
+    <div class="wrap settings-split">
+      <div class="section-head reveal">
+        <p class="kicker">// specs</p>
+        <h2 data-i18n="spec.title">Technical details.</h2>
+        <p class="lead" data-i18n="spec.lead">Designed and built by Barba Productions, from the electronics to the firmware.</p>
+      </div>
+      <div class="panel reveal">
+        <table class="specs">
+          <tr><th data-i18n="sp.display">Display</th><td data-i18n="sp.display.v">128 × 64 RGB LED matrix</td></tr>
+          <tr><th data-i18n="sp.ctrl">Controller</th><td>ESP32 · Wi-Fi 2.4 GHz</td></tr>
+          <tr><th data-i18n="sp.vessels">Vessels</th><td data-i18n="sp.vessels.v">5 (more on request)</td></tr>
+          <tr><th data-i18n="sp.data">Data</th><td data-i18n="sp.data.v">Live AIS</td></tr>
+          <tr><th data-i18n="sp.rot">Rotation</th><td data-i18n="sp.rot.v">5 to 600 seconds per vessel</td></tr>
+          <tr><th data-i18n="sp.units">Units</th><td>km · mi · nm &nbsp;/&nbsp; km/h · mph · kn</td></tr>
+          <tr><th data-i18n="sp.lang">Display language</th><td data-i18n="sp.lang.v">English</td></tr>
+          <tr><th data-i18n="sp.case">Case</th><td data-i18n="sp.case.v">Wood, black or white</td></tr>
+          <tr><th data-i18n="sp.bright">Brightness</th><td data-i18n="sp.bright.v">Adjustable, 1% to 100%</td></tr>
+          <tr><th data-i18n="sp.setup">Setup</th><td data-i18n="sp.setup.v">Built-in web page, no app</td></tr>
+          <tr><th data-i18n="sp.upd">Updates</th><td data-i18n="sp.upd.v">Over the air (OTA)</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="section-head reveal">
+        <p class="kicker">// faq</p>
+        <h2 data-i18n="faq.title">Questions</h2>
+      </div>
+      <details class="reveal"><summary data-i18n="q1">What is an MMSI?</summary><p data-i18n="a1x">It's the 9-digit number that identifies every vessel with an AIS transponder. You'll find it in the boat's documents or on any public ship-tracking site.</p></details>
+      <details class="reveal"><summary data-i18n="q2">Does the vessel need anything installed?</summary><p data-i18n="a2x">No. If the boat broadcasts AIS, which most yachts and commercial ships do, Vessel Wall can show it.</p></details>
+      <details class="reveal"><summary data-i18n="q3">Do I need a phone app?</summary><p data-i18n="a3x">No. Everything is configured from a web page that the display itself serves on your Wi-Fi network.</p></details>
+      <details class="reveal"><summary data-i18n="q4">What happens if a boat is out at sea?</summary><p data-i18n="a4x">It keeps showing distance, speed and course, and the location line reads "Offshore". The bottom line also tells you when the last AIS report arrived.</p></details>
+      <details class="reveal"><summary data-i18n="q5">Does it lose my settings when I update?</summary><p data-i18n="a5x">No. Firmware updates install over Wi-Fi and keep your vessels and preferences.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="wrap">
+      <div class="panel final reveal">
+        <img src="assets/icon-full.svg" alt="">
+        <h2 data-i18n="final.title">Bring the harbor home.</h2>
+        <p class="lead" data-i18n="final.lead">Each Vessel Wall is assembled and tested by hand. Send us a message to order yours or ask a question.</p>
+        <div class="cta-row">
+          <a class="button" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener" data-i18n="cta.order">Order your Vessel Wall</a>
+          <a class="button secondary" href="https://barbaproductions.com/" target="_blank" rel="noopener" data-i18n="cta.more2">More from Barba Productions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="plate" href="https://barbaproductions.com/" target="_blank" rel="noopener" aria-label="Barba Productions"><img src="assets/barba-logo.png" alt="Barba Productions"></a>
+    <div class="foot-links">
+      <a href="https://barbaproductions.com/" target="_blank" rel="noopener">barbaproductions.com</a>
+      <a href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">@barba.productions</a>
+    </div>
+    <div>© <span id="yr">2026</span> Barba Productions</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- i18n ---------- */
+const PT = {
+  "nav.features":"Recursos","nav.settings":"Ajustes","nav.how":"Como funciona","nav.specs":"Especificações",
+  "cta.short":"Quero o meu","cta.order":"Peça seu Vessel Wall","cta.more":"Veja o que ele faz","cta.more2":"Mais da Barba Productions",
+  "hero.title":"Os barcos que importam pra você, <em>ao vivo na sua parede.</em>",
+  "hero.lead":"O Vessel Wall é um display de LED que acompanha seus barcos em tempo real. Nome, distância, cidade, velocidade e rumo, direto dos dados AIS ao vivo. Sem app e sem precisar pegar o celular.",
+  "badge.live":"Dados AIS ao vivo","badge.vessels":"5 embarcações (mais sob consulta)","badge.wifi":"Wi-Fi · pronto em minutos",
+  "demo.case":"Caixa","case.wood":"Madeira","case.black":"Preta","case.white":"Branca",
+  "feat.title":"Tudo o que você quer saber, num relance.","feat.lead":"O Vessel Wall alterna entre as embarcações da sua frota e mostra o que importa, legível do outro lado da sala.",
+  "f1.t":"Sua frota, pelo MMSI","f1.d":"Acompanhe 5 embarcações pelo MMSI (mais sob consulta) e dê a cada uma o seu próprio nome e uma descrição curta, como \"Lancha\" ou \"Barco do pai\".",
+  "f2.t":"Dados AIS ao vivo","f2.d":"Posições reais da rede AIS, e cada embarcação mostra há quanto tempo enviou o último sinal, então você sabe se o dado está fresco.",
+  "f3.t":"Distância e cidade","f3.d":"Veja a que distância cada barco está de você e perto de qual cidade. Em alto-mar? O display mostra \"Offshore\".",
+  "f4.t":"Velocidade e rumo","f4.d":"Velocidade e rumo sobre o fundo na mesma linha, em nós, km/h ou mph. Distâncias em milhas náuticas, km ou milhas.",
+  "f5.t":"Do seu jeito","f5.d":"Escolha a caixa de madeira, preta ou branca e ajuste o brilho, o tempo de rotação (5 s a 10 min), as unidades e o formato de data e hora.",
+  "f6.t":"Sempre atualizado","f6.d":"Novos firmwares são instalados pelo Wi-Fi na página de ajustes, com um clique e a sua confirmação. Suas embarcações e ajustes continuam lá.",
+  "photo.cap":"Vessel Wall na bancada, acompanhando o \"Lightning\" em Boston.",
+  "photo.title":"Uma olhada conta a história toda.","photo.lead":"Cada tela é organizada como um painel de passadiço: o nome grande em cima e os detalhes embaixo.",
+  "r.name":"O nome que você deu à embarcação. Nomes longos rolam na tela.","r.dist":"Distância até a sua casa, escritório ou marina.","r.loc":"A cidade mais próxima, ou \"Offshore\".","r.sog":"Velocidade e rumo sobre o fundo.","r.desc":"Sua anotação (até 20 caracteres), alternando com o horário do último sinal AIS.",
+  "set.title":"Configure por qualquer navegador. Sem app.","set.lead":"O Vessel Wall tem a sua própria página de ajustes na sua rede. Abra pelo celular, tablet ou computador.",
+  "set.c1":"<b>Embarcações:</b> adicione, renomeie e descreva cada barco, ou importe todos de uma vez de um arquivo CSV.",
+  "set.c2":"<b>Posição:</b> informe sua latitude e longitude para medir as distâncias a partir de onde você está.",
+  "set.c3":"<b>Display:</b> brilho, unidades, intervalo de rotação e formato de data e hora.",
+  "set.c4":"<b>Sistema:</b> procure novos firmwares e instale sem fio.",
+  "mock.by":"Ajustes do passadiço","mock.vessels":"Embarcações","mock.position":"Posição","mock.display":"Display","mock.system":"Sistema",
+  "mock.name":"Nome no display","mock.desc":"Descrição","mock.count":"Embarcações cadastradas","mock.status":"Conexão AIS válida",
+  "how.title":"Na sua parede em três passos.",
+  "s1.t":"Ligue na tomada","s1.d":"Na primeira vez, conecte-se à rede Wi-Fi <code>VESSEL-WALL</code> e escolha o Wi-Fi da sua casa.",
+  "s2.t":"Diga onde você está","s2.d":"Abra <code>vessel-wall.local/settings</code> e informe a sua localização. O fuso horário é detectado automaticamente.",
+  "s3.t":"Adicione suas embarcações","s3.d":"Digite os números MMSI, salve e veja sua frota ganhar vida no display.",
+  "aud.title":"Para quem tem alguém lá no mar.",
+  "a1":"Donos de barco<span>Saiba onde está o seu barco, da sala de casa.</span>",
+  "a2":"Famílias de comandantes e tripulantes<span>Acompanhe a viagem de quem você ama.</span>",
+  "a3":"Escritórios de iates e marinas<span>Um quadro da frota ao vivo na recepção.</span>",
+  "a4":"Fãs de navios<span>Suas embarcações favoritas, sempre ligadas.</span>",
+  "spec.title":"Detalhes técnicos.","spec.lead":"Projetado e construído pela Barba Productions, da eletrônica ao firmware.",
+  "sp.display":"Display","sp.display.v":"Matriz de LED RGB 128 × 64","sp.ctrl":"Controlador","sp.vessels":"Embarcações","sp.vessels.v":"5 (mais sob consulta)",
+  "sp.data":"Dados","sp.data.v":"AIS ao vivo","sp.rot":"Rotação","sp.rot.v":"5 a 600 segundos por embarcação","sp.units":"Unidades","sp.lang":"Idioma do display","sp.lang.v":"Inglês","sp.case":"Caixa","sp.case.v":"Madeira, preta ou branca",
+  "sp.bright":"Brilho","sp.bright.v":"Ajustável, de 1% a 100%","sp.setup":"Configuração","sp.setup.v":"Página web integrada, sem app","sp.upd":"Atualizações","sp.upd.v":"Pelo ar (OTA)",
+  "faq.title":"Perguntas",
+  "q1":"O que é MMSI?","a1x":"É o número de 9 dígitos que identifica cada embarcação com transponder AIS. Ele está nos documentos do barco ou em qualquer site público de rastreamento de navios.",
+  "q2":"A embarcação precisa ter algo instalado?","a2x":"Não. Se o barco transmite AIS, como a maioria dos iates e navios comerciais, o Vessel Wall consegue mostrá-lo.",
+  "q3":"Preciso de um app no celular?","a3x":"Não. Tudo é configurado numa página web que o próprio display disponibiliza na sua rede Wi-Fi.",
+  "q4":"E se o barco estiver em alto-mar?","a4x":"Ele continua mostrando distância, velocidade e rumo, e a linha de local mostra \"Offshore\". A última linha também mostra quando chegou o último sinal AIS.",
+  "q5":"Perco meus ajustes ao atualizar?","a5x":"Não. As atualizações de firmware são instaladas pelo Wi-Fi e mantêm suas embarcações e preferências.",
+  "final.title":"Traga o porto para casa.","final.lead":"Cada Vessel Wall é montado e testado à mão. Mande uma mensagem para pedir o seu ou tirar dúvidas."
+};
+const EN = {};
+document.querySelectorAll('[data-i18n]').forEach(el=>EN[el.dataset.i18n]=el.textContent);
+document.querySelectorAll('[data-i18n-html]').forEach(el=>EN[el.dataset.i18nHtml]=el.innerHTML);
+Object.assign(EN,{'case.wood':'Wood','case.black':'Black','case.white':'White'});
+let lang = 'en';
+function setLang(l){
+  lang = l; const d = l==='pt'?PT:EN;
+  document.documentElement.lang = l==='pt'?'pt-BR':'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n]; if(v!=null) el.textContent=v;});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const v=d[el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v;});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l));
+  document.title = l==='pt' ? 'Vessel Wall — AIS ao vivo num display de LED' : 'Vessel Wall — Live AIS on an LED wall display';
+  try{localStorage.setItem('vw-lang',l)}catch(e){}
+  if(window.ledRedraw) ledRedraw();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let saved=null; try{saved=localStorage.getItem('vw-lang')}catch(e){}
+setLang(saved || ((navigator.language||'').toLowerCase().startsWith('pt')?'pt':'en'));
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- calm mode + reveal ---------- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce), (max-width: 820px), (pointer: coarse)').matches;
+if(!reduce && 'IntersectionObserver' in window){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+
+/* ---------- LED matrix simulation (128 x 64, 5x8 font like the firmware) ---------- */
+const F = {
+'0':'.###. #...# #..## #.#.# ##..# #...# .###. .....','1':'..#.. .##.. ..#.. ..#.. ..#.. ..#.. .###. .....',
+'2':'.###. #...# ....# ...#. ..#.. .#... ##### .....','3':'##### ...#. ..#.. ...#. ....# #...# .###. .....',
+'4':'...#. ..##. .#.#. #..#. ##### ...#. ...#. .....','5':'##### #.... ####. ....# ....# #...# .###. .....',
+'6':'..##. .#... #.... ####. #...# #...# .###. .....','7':'##### ....# ...#. ..#.. .#... .#... .#... .....',
+'8':'.###. #...# #...# .###. #...# #...# .###. .....','9':'.###. #...# #...# .#### ....# ...#. .##.. .....',
+'A':'.###. #...# #...# ##### #...# #...# #...# .....','B':'####. #...# #...# ####. #...# #...# ####. .....',
+'C':'.###. #...# #.... #.... #.... #...# .###. .....','D':'###.. #..#. #...# #...# #...# #..#. ###.. .....',
+'E':'##### #.... #.... ####. #.... #.... ##### .....','F':'##### #.... #.... ####. #.... #.... #.... .....',
+'G':'.###. #...# #.... #.### #...# #...# .#### .....','H':'#...# #...# #...# ##### #...# #...# #...# .....',
+'I':'.###. ..#.. ..#.. ..#.. ..#.. ..#.. .###. .....','J':'..### ...#. ...#. ...#. ...#. #..#. .##.. .....',
+'K':'#...# #..#. #.#.. ##... #.#.. #..#. #...# .....','L':'#.... #.... #.... #.... #.... #.... ##### .....',
+'M':'#...# ##.## #.#.# #.#.# #...# #...# #...# .....','N':'#...# #...# ##..# #.#.# #..## #...# #...# .....',
+'O':'.###. #...# #...# #...# #...# #...# .###. .....','P':'####. #...# #...# ####. #.... #.... #.... .....',
+'Q':'.###. #...# #...# #...# #.#.# #..#. .##.# .....','R':'####. #...# #...# ####. #.#.. #..#. #...# .....',
+'S':'.#### #.... #.... .###. ....# ....# ####. .....','T':'##### ..#.. ..#.. ..#.. ..#.. ..#.. ..#.. .....',
+'U':'#...# #...# #...# #...# #...# #...# .###. .....','V':'#...# #...# #...# #...# #...# .#.#. ..#.. .....',
+'W':'#...# #...# #...# #.#.# #.#.# #.#.# .#.#. .....','X':'#...# #...# .#.#. ..#.. .#.#. #...# #...# .....',
+'Y':'#...# #...# .#.#. ..#.. ..#.. ..#.. ..#.. .....','Z':'##### ....# ...#. ..#.. .#... #.... ##### .....',
+'a':'..... ..... .###. ....# .#### #...# .#### .....','b':'#.... #.... #.##. ##..# #...# #...# ####. .....',
+'c':'..... ..... .###. #.... #.... #...# .###. .....','d':'....# ....# .##.# #..## #...# #...# .#### .....',
+'e':'..... ..... .###. #...# ##### #.... .###. .....','f':'..##. .#..# .#... ###.. .#... .#... .#... .....',
+'g':'..... ..... .#### #...# #...# .#### ....# .###.','h':'#.... #.... #.##. ##..# #...# #...# #...# .....',
+'i':'..#.. ..... .##.. ..#.. ..#.. ..#.. .###. .....','j':'...#. ..... ..##. ...#. ...#. ...#. #..#. .##..',
+'k':'#.... #.... #..#. #.#.. ##... #.#.. #..#. .....','l':'.##.. ..#.. ..#.. ..#.. ..#.. ..#.. .###. .....',
+'m':'..... ..... ##.#. #.#.# #.#.# #...# #...# .....','n':'..... ..... #.##. ##..# #...# #...# #...# .....',
+'o':'..... ..... .###. #...# #...# #...# .###. .....','p':'..... ..... ####. #...# #...# ####. #.... #....',
+'q':'..... ..... .##.# #..## #...# .#### ....# ....#','r':'..... ..... #.##. ##..# #.... #.... #.... .....',
+'s':'..... ..... .###. #.... .###. ....# ####. .....','t':'.#... .#... ###.. .#... .#... .#..# ..##. .....',
+'u':'..... ..... #...# #...# #...# #..## .##.# .....','v':'..... ..... #...# #...# #...# .#.#. ..#.. .....',
+'w':'..... ..... #...# #...# #.#.# #.#.# .#.#. .....','x':'..... ..... #...# .#.#. ..#.. .#.#. #...# .....',
+'y':'..... ..... #...# #...# #...# .#### ....# .###.','z':'..... ..... ##### ...#. ..#.. .#... ##### .....',
+'.':'..... ..... ..... ..... ..... .##.. .##.. .....',':':'..... .##.. .##.. ..... .##.. .##.. ..... .....',
+'-':'..... ..... ..... ##### ..... ..... ..... .....','/':'....# ....# ...#. ..#.. .#... #.... #.... .....',
+"'":'..#.. ..#.. .#... ..... ..... ..... ..... .....','°':'.##.. #..#. .##.. ..... ..... ..... ..... .....',
+',':'..... ..... ..... ..... ..... .##.. ..#.. .#...','|':'..#.. ..#.. ..#.. ..#.. ..#.. ..#.. ..#.. .....','é':'...#. ..#.. .###. #...# ##### #.... .###. .....',
+'ã':'.#.#. #.#.. .###. ....# .#### #...# .#### .....','á':'...#. ..#.. .###. ....# .#### #...# .#### .....',
+'ç':'..... ..... .###. #.... #...# .###. ..#.. .##..','ó':'...#. ..#.. .###. #...# #...# #...# .###. .....'
+};
+const G = {}; for(const k in F) G[k]=F[k].split(' ');
+const VESSELS = [
+  {name:'Lightning',    dist:'1211 mi', loc:'Boston',          sog:'0 kn',  cog:'270', desc:'Motor Yacht', age:'2 min'},
+  {name:'Sea Breeze',   dist:'38 nm',   loc:'Nassau',          sog:'6 kn',  cog:'112', desc:'Sailboat',    age:'1 min'},
+  {name:'Northern Star',dist:'402 nm',  loc:'Offshore',        sog:'14 kn', cog:'045', desc:"Dad's ship",  age:'4 min'},
+  {name:'Aurora',       dist:'12 mi',   loc:'Fort Lauderdale', sog:'0 kn',  cog:'180', desc:'Home marina', age:'3 min'}
+];
+const cv = document.getElementById('led'), ctx = cv.getContext('2d');
+const W=128, H=64, P=cv.width/W;          // P = pixel pitch on canvas
+let frame = new Uint32Array(W*H);          // packed RGB, 0 = off
+let idx = 0, scrollX = 0, lastSwitch = performance.now(), visible = true, altOn = false, lastAlt = performance.now();
+const WHITE = '#ffffff';
+const hex = c => parseInt(c.slice(1),16);
+function glyph(ch){return G[ch] || G[ch.normalize('NFD')[0]] || null;}
+function drawText(str,x,y,size,color){
+  const col = hex(color);
+  for(const ch of str){
+    const g = glyph(ch);
+    if(g){ for(let r=0;r<8;r++) for(let c=0;c<5;c++) if(g[r][c]==='#'){
+      for(let dy=0;dy<size;dy++) for(let dx=0;dx<size;dx++){
+        const px=x+c*size+dx, py=y+r*size+dy;
+        if(px>=0&&px<W&&py>=0&&py<H) frame[py*W+px]=col|0x1000000;
+      }}}
+    x += 6*size;
+  }
+  return x;
+}
+function compose(){
+  // the panel text is always English, like the firmware
+  frame.fill(0);
+  const v = VESSELS[idx];
+  if(v.name.length<=10) drawText(v.name,1,1,2,WHITE);
+  else if(reduce) drawText(v.name,1,5,1,WHITE);
+  else drawText(v.name,1-Math.round(scrollX),1,2,WHITE);
+  drawText('Dist.: '+v.dist,1,21,1,WHITE);
+  drawText('Loc.: '+v.loc,1,32,1,WHITE);
+  drawText('SoG: '+v.sog+' | CoG:'+v.cog+'°',1,43,1,WHITE);
+  drawText(altOn ? ('Last: '+v.age+' ago') : v.desc,1,54,1,WHITE);
+}
+// background of unlit LEDs is drawn once; each lit color gets a cached glowing sprite
+const bg = document.createElement('canvas'); bg.width=cv.width; bg.height=cv.height;
+(()=>{const b=bg.getContext('2d'); b.fillStyle='#05080b'; b.fillRect(0,0,bg.width,bg.height); b.fillStyle='#131a22';
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){b.beginPath();b.arc(x*P+P/2,y*P+P/2,P*.29,0,6.283);b.fill();}})();
+const sprites = {}, S = Math.ceil(P*3);
+function sprite(c){
+  if(sprites[c]) return sprites[c];
+  const s=document.createElement('canvas'); s.width=s.height=S; const g=s.getContext('2d');
+  const gr=g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2); gr.addColorStop(0,c+'66'); gr.addColorStop(1,c+'00');
+  g.fillStyle=gr; g.fillRect(0,0,S,S);
+  g.fillStyle=c; g.beginPath(); g.arc(S/2,S/2,P*.38,0,6.283); g.fill();
+  return sprites[c]=s;
+}
+function paint(){
+  ctx.globalCompositeOperation='source-over'; ctx.drawImage(bg,0,0);
+  ctx.globalCompositeOperation='lighter';
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const f=frame[y*W+x]; if(!f) continue;
+    ctx.drawImage(sprite('#'+(f&0xffffff).toString(16).padStart(6,'0')),x*P+P/2-S/2,y*P+P/2-S/2);
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+function renderDots(){
+  const nav=document.getElementById('dotsNav'); nav.innerHTML='';
+  VESSELS.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',v.name);
+    if(i===idx)b.setAttribute('aria-current','true');b.onclick=()=>show(i);nav.appendChild(b);});
+}
+function show(i){idx=(i+VESSELS.length)%VESSELS.length;scrollX=0;altOn=false;lastAlt=lastSwitch=performance.now();renderDots();compose();paint();}
+window.ledRedraw=()=>{compose();paint();};
+document.querySelectorAll('.swatches button').forEach(b=>b.addEventListener('click',()=>{
+  const dev=document.getElementById('device'); dev.classList.remove('wood','black','white'); dev.classList.add(b.dataset.case);
+  document.querySelectorAll('.swatches button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const cn=document.getElementById('caseName'); cn.dataset.i18n='case.'+b.dataset.case;
+  cn.textContent=(lang==='pt'?PT:EN)['case.'+b.dataset.case];
+}));
+if('IntersectionObserver' in window) new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(cv);
+let lastStep=0;
+function tick(t){
+  if(visible){
+    if(t-lastSwitch>10000){show(idx+1);}
+    else if(t-lastAlt>3000){altOn=!altOn;lastAlt=t;compose();paint();}
+    const v=VESSELS[idx];
+    if(!reduce && v.name.length>10 && t-lastStep>45){
+      lastStep=t; scrollX+=1; const total=v.name.length*12+20;
+      if(scrollX>total) scrollX=-128; compose(); paint();
+    }
+  }
+  requestAnimationFrame(tick);
+}
+renderDots(); compose(); paint(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>
