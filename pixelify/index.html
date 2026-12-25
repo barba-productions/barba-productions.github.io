@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-case="pink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelify, music made visible</title>
+<meta name="description" content="Pixelify is a light piece for the room where you listen. It shows the cover, the title and the words of the song that's playing, and keeps quiet time when the music stops.">
+<meta name="theme-color" content="#D9A3A8">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://barbaproductions.com/pixelify/">
+<meta property="og:title" content="Pixelify, music made visible">
+<meta property="og:description" content="A light piece for the room where you listen.">
+<meta property="og:image" content="https://barbaproductions.com/pixelify/assets/og-image.jpg">
+<meta property="og:url" content="https://barbaproductions.com/pixelify/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap">
+<style>
+/* Every room takes its colors from the case that hangs in it. */
+:root{--wall:#D9A3A8;--pale:#F6E6E6;--ink:#33171D;--mid:#6E4149;--deep:#4A222A;--case:#E9A9B6}
+[data-case=mint]{--wall:#A5BFAF;--pale:#E8F0EA;--ink:#14261C;--mid:#3F5C4B;--deep:#1F3A2C;--case:#A9D6BE}
+[data-case=wood]{--wall:#B9A48C;--pale:#F1EAE1;--ink:#291B10;--mid:#634A34;--deep:#3B2818;--case:#9A6A40}
+[data-case=black]{--wall:#4A484C;--pale:#E7E5E4;--ink:#19181B;--mid:#535055;--deep:#1B1A1D;--case:#17161A}
+[data-case=white]{--wall:#D9D6CF;--pale:#F6F5F2;--ink:#23211D;--mid:#5F5A50;--deep:#35322C;--case:#F1EFEA}
+[data-case=grey]{--wall:#A3A4A5;--pale:#ECEDED;--ink:#1D1F21;--mid:#515457;--deep:#2C2E31;--case:#8F9296}
+@font-face{font-family:Pix;src:url(assets/pixelify-sans.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--ink);font:400 18px/1.6 Onest,system-ui,sans-serif;transition:background .8s,color .8s;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:300;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,112px)}h2{font-size:clamp(36px,4.6vw,68px)}h3{font-weight:500;font-size:20px;line-height:1.3}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(22px,5vw,72px)}
+.soft{color:var(--mid);transition:color .8s}
+a{color:inherit;text-underline-offset:5px}
+:focus-visible{outline:3px solid #7A4FC9;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border:0;font-size:17px;transition:background .8s}
+.btn.quiet{background:none;color:inherit;padding:0;text-decoration:underline}
+
+header{position:absolute;inset:0 0 auto;z-index:3}
+.bar{display:flex;align-items:center;gap:28px;min-height:92px}
+.bar .logo{width:158px}
+.on-dark{display:none}[data-case=black] .bar .on-light{display:none}[data-case=black] .bar .on-dark{display:block}
+[data-case=black] header{color:#fff}
+.lang{display:flex}.lang button{font:inherit;font-size:15px;font-weight:500;background:none;border:0;color:inherit;min-width:44px;min-height:44px;cursor:pointer;opacity:.75}.lang button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+
+/* A room: picture plus the live screen laid exactly over the LEDs. */
+.room{position:relative;overflow:hidden;background:var(--wall);transition:background .8s}
+.room img{width:100%;height:auto;transition:opacity .8s}
+.room .next{position:absolute;inset:0;opacity:0}
+.led{position:absolute;display:block;background:#050506;transition:filter .8s}
+.hero .words{position:absolute;z-index:2;left:0;right:0;top:clamp(110px,10.5vw,190px)}
+.hero h1{max-width:9.5em;transition:color .8s}
+.hero .sub{max-width:31em;margin-top:22px;font-size:clamp(17px,1.35vw,21px)}
+[data-case=black] .hero .words{color:#fff}
+.hero .small{display:none}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-block:26px}
+.sw{display:flex;gap:4px;margin-left:-8px}
+.sw button{width:52px;height:52px;padding:8px;background:none;border:0;cursor:pointer}
+.sw i{display:block;width:36px;height:36px;border:1px solid rgba(0,0,0,.18);background:var(--c)}
+.sw button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-4px}
+.woodc{background:repeating-linear-gradient(92deg,#8f6039 0 3px,#a5744a 3px 7px,#7d5130 7px 9px)!important}
+.pick .cta{margin-left:auto;display:flex;gap:28px;align-items:center}
+
+section{padding:clamp(80px,11vw,170px) 0}
+.say{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(30px,6vw,110px);align-items:end}
+.say p{max-width:33em}
+
+.mood{background:var(--deep);color:#fff;transition:background .8s}
+.mood .soft{color:rgba(255,255,255,.76)}
+.mood .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(36px,5vw,72px)}
+.mood .top{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,6vw,110px);align-items:end}
+.stage .room img{transition:opacity .8s,filter 1.2s}
+.panel{background:var(--pale);color:var(--ink);padding:26px;transition:background .8s,color .8s}
+.panel .tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:-26px -26px 26px;background:var(--ink)}
+.panel .tabs button{font:inherit;font-weight:500;font-size:16px;min-height:60px;background:none;border:0;color:#fff;cursor:pointer}.panel .tabs button[aria-selected=true]{background:var(--pale);color:var(--ink)}
+.opts{display:grid;gap:2px}
+.opts button{font:inherit;text-align:left;background:#fff;color:inherit;border:0;padding:14px 18px;min-height:64px;cursor:pointer;line-height:1.35}
+.opts button b{display:block;font-weight:500}.opts button span{font-size:15px;color:var(--mid)}
+.opts button[aria-pressed=true]{background:#85BA88;color:#14261C}.opts button[aria-pressed=true] span{color:#1f3a2a}
+.clock{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}.clock b{font-family:Pix,Onest;font-weight:500;font-size:38px;line-height:1.1}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#2F6B50}
+.steps{display:grid;gap:2px;margin-top:14px;padding:0;list-style:none}.steps li{display:flex;justify-content:space-between;gap:14px;background:#fff;padding:12px 18px;font-size:16px}.steps li.on{background:#85BA88;color:#14261C}
+
+.night{padding:0;background:#0b0b0d}
+.night .crop{position:relative;overflow:hidden}.night .room{background:#0b0b0d}.night .led{filter:brightness(.6)}
+.night .words{position:absolute;left:0;right:0;top:clamp(36px,7vw,120px);color:#fff}
+.night p{max-width:30em;margin-top:18px;color:rgba(255,255,255,.82)}
+
+.clip{position:relative;margin-top:clamp(40px,6vw,96px)}.clip video{display:block;width:100%;height:auto;background:#d9d6cf}.clip button{position:absolute;right:16px;bottom:16px;min-height:48px;padding:0 20px;border:0;background:rgba(20,18,22,.82);color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+.home{padding:0 0 clamp(80px,11vw,170px)}.home .full{width:100%;height:auto;margin-bottom:clamp(40px,6vw,96px)}
+.real{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,90px);align-items:end}.real img{width:100%;height:auto}.real p{margin-top:20px}
+
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px) clamp(10px,1.4vw,22px);margin-top:clamp(36px,5vw,72px)}
+.cases button{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cases img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.cases span{display:flex;justify-content:space-between;padding:12px 0 6px;font-weight:500}.cases small{font-size:15px;font-weight:400;color:var(--mid)}
+
+.facts{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(30px,6vw,110px)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}th{font-weight:500;width:38%;padding-right:18px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,64px);padding:0;list-style:none}
+.how p{margin-top:8px}
+details{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}summary{cursor:pointer;padding:20px 0;font-weight:500;font-size:20px}details p{padding:0 0 24px;max-width:40em}
+.end{background:var(--wall);text-align:left;transition:background .8s}[data-case=black] .end{color:#fff}[data-case=black] .end .btn{background:#fff;color:#19181B}[data-case=black] .end .soft{color:rgba(255,255,255,.8)}
+.end .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:36px}
+.end .soft{color:var(--ink);max-width:34em;margin-top:20px}
+footer{background:#fff;color:#33303a;font-size:15px;padding:40px 0}
+footer .row{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}footer img{width:170px;height:auto}footer p{max-width:62em;margin-top:24px;color:#5c5866}
+
+@media(max-width:860px){
+ .bar{min-height:76px}.bar .logo{width:132px}
+ .hero .big{display:none}.hero .small{display:block}
+ .hero .words{position:static;padding-top:104px;padding-bottom:26px}
+ .hero{background:var(--wall);transition:background .8s}
+ .pick .cta{margin-left:0;width:100%;flex-wrap:wrap}.pick .cta .btn:not(.quiet){flex:1 1 200px}
+ .real,.say,.mood .top,.mood .grid,.facts,.how{grid-template-columns:minmax(0,1fr)}
+ .cases{grid-template-columns:repeat(2,1fr)}
+ .night .room{width:190%;margin-left:-45%}.night .words{position:static;padding:72px 22px 30px}.night{padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a href="https://barbaproductions.com/#products" aria-label="Barba Productions"><img class="logo on-light" src="assets/logo.svg" alt="Pixelify" width="378" height="88"><img class="logo on-dark" src="assets/logo-dark.svg" alt="" width="378" height="88"></a>
+ <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="pt" aria-pressed="false">PT</button></div>
+</div></header>
+
+<main>
+<div class="hero">
+ <div class="words"><div class="wrap"><h1 data-t="h1">Music, made visible.</h1><p class="sub" data-t="sub">Pixelify is a light piece for the room where you listen. It shows the cover, the title and the words of the song that’s playing. When the music stops, it keeps quiet time.</p></div></div>
+ <div class="room big" data-view="wide"><img alt="Pixelify on a console beside a vase, in a room of the same color" width="1600" height="900"><canvas class="led" role="img" aria-label="The Pixelify screen, playing a song"></canvas></div>
+ <div class="room small" data-view="card"><img alt="Pixelify on a shelf" width="1200" height="800"><canvas class="led" role="img" aria-label="The Pixelify screen, playing a song"></canvas></div>
+</div>
+<div class="wrap pick">
+ <div class="sw" role="group" aria-label="Case color" id="swatches"></div><span id="caseName"></span>
+ <div class="cta"><a class="btn quiet" href="#mood" data-t="see">Try the screen</a><a class="btn" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener" data-t="ask">Request yours</a></div>
+</div>
+
+<section><div class="wrap say"><h2 data-t="s1h">An object first. A screen second.</h2><div><p class="soft" data-t="s1p">8,192 points of light behind a quiet frame, in a color made to sit with the wall behind it. Covers become small pixel paintings, drawn fresh for every song. No two evenings look the same.</p></div></div></section>
+
+<section class="mood" id="mood"><div class="wrap">
+ <div class="top"><h2 data-t="s2h">Set the mood from your phone.</h2><p class="soft" data-t="s2p">This is the real screen, running the same software as the piece itself. Touch the controls and watch it answer.</p></div>
+ <div class="grid">
+  <div class="stage"><div class="room" data-view="card" id="stage"><img alt="Pixelify, following the controls beside it" width="1200" height="800"><canvas class="led" role="img" aria-label="The Pixelify screen, following the controls"></canvas></div></div>
+  <div class="panel">
+   <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="t-look" data-tab="look" data-t="tLook">Look</button><button type="button" role="tab" aria-selected="false" aria-controls="t-song" data-tab="song" data-t="tSong">Song</button><button type="button" role="tab" aria-selected="false" aria-controls="t-light" data-tab="light" data-t="tLight">Light</button></div>
+   <div id="t-look" role="tabpanel" class="opts"><button type="button" data-look="1" aria-pressed="true"><b data-t="l1">Song details</b><span data-t="l1d">Title, artist, album and the current line</span></button><button type="button" data-look="2" aria-pressed="false"><b data-t="l2">Big lyrics</b><span data-t="l2d">More room for the words</span></button><button type="button" data-look="0" aria-pressed="false"><b data-t="l3">Just clock</b><span data-t="l3d">Time, date and the weather outside</span></button></div>
+   <div id="t-song" role="tabpanel" class="opts" hidden></div>
+   <div id="t-light" role="tabpanel" hidden><div class="clock"><b id="hour"></b><span id="mode"></span></div><input type="range" id="eve" min="0" max="840" step="10" value="0" aria-label="Time of the evening"><ul class="steps" id="steps"></ul></div>
+  </div>
+ </div></div></section>
+
+<section class="night"><div class="crop"><div class="room" id="nightRoom"><img src="assets/night-black.jpg" alt="Pixelify in a dark room, showing only the time" width="1600" height="900" loading="lazy"><canvas class="led" role="img" aria-label="The Pixelify screen at night, showing the time"></canvas></div><div class="words"><div class="wrap"><h2 data-t="s3h">After ten, only the time.</h2><p data-t="s3p">It dims when you decide, fades to a clock, or goes completely dark until morning. Made to share a bedroom.</p></div></div></div></section>
+
+<section class="home"><img class="full" src="assets/photo-room.jpg" alt="A white Pixelify playing a song on a dark wood console, beside a white planter and a book" width="1600" height="948" loading="lazy"><div class="wrap real"><img src="assets/photo-close.jpg" alt="Close view of the white frame and the points of light" width="1200" height="867" loading="lazy"><div><h2 data-t="s9h">At home, between a plant and a good book.</h2><p class="soft" data-t="s9p">Photographs, not renderings. This is a white Pixelify in afternoon light, playing along with the room.</p></div></div><div class="wrap"><div class="clip"><video id="clip" muted loop playsinline preload="none" poster="assets/clip.jpg" width="1280" height="720" aria-label="The camera moves closer to a white Pixelify while a song plays. No sound."><source src="assets/clip.mp4" type="video/mp4"></video><button type="button" id="clipBtn"></button></div></div></section>
+
+<section id="cases" style="padding-top:0"><div class="wrap"><div class="say"><h2 data-t="s4h">Six finishes, one for your wall.</h2><p class="soft" data-t="s4p">Each case is printed and assembled by hand. Pick one to see this page in its color.</p></div><div class="cases" id="caseGrid"></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><h2 data-t="s5h">On your shelf in minutes.</h2><ol class="how"><li><h3 data-t="w1">Plug it in</h3><p class="soft" data-t="w1d">Scan the code it shows and choose your Wi-Fi. It remembers up to five networks.</p></li><li><h3 data-t="w2">Make it yours</h3><p class="soft" data-t="w2d">Scan again, sign in with Google and connect your Spotify account. Nothing to install.</p></li><li><h3 data-t="w3">Press play</h3><p class="soft" data-t="w3d">Listen on your phone, speaker or computer, as you always do. Pixelify follows.</p></li></ol></div></section>
+
+<section style="padding-top:0"><div class="wrap facts"><h2 data-t="s6h">The details.</h2><table><tbody id="specs"></tbody></table></div></section>
+<section style="padding-top:0"><div class="wrap facts"><h2 data-t="s7h">Good to know.</h2><div id="faq"></div></div></section>
+
+<section class="end"><div class="wrap row"><div><h2 data-t="s8h">Made to order, by hand.</h2><p class="soft" data-t="s8p">Send us a message on Instagram with your room and the finish you have in mind.</p></div><a class="btn" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener" data-t="ask">Request yours</a></div></section>
+</main>
+<footer><div class="wrap"><div class="row"><a href="https://barbaproductions.com/"><img src="assets/barba-logo.png" alt="Barba Productions" loading="lazy"></a><a href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">@barba.productions</a><span>© 2026 Barba Productions</span></div><p data-t="legal">Pixelify is an independent product by Barba Productions. It is not made, endorsed or sponsored by Spotify. Spotify is a trademark of Spotify AB. The songs in the interactive screen are made up. Colored room pictures are renderings; the home photographs are real.</p></div></footer>
+
+<script>
+const CASES=[['pink','#E9A9B6','Rose','Rosa'],['mint','#A9D6BE','Mint','Verde-menta'],['wood','wood','Wood look','Efeito madeira'],['black','#17161A','Black','Preto'],['white','#F1EFEA','White','Branco'],['grey','#8F9296','Stone grey','Cinza-pedra']];
+const PLACE=/*PLACE*/{"wide":[35.41, 53.26, 29.18, 25.88],"card":[19.98,31.07,60.04,44.98]}/*END*/; // left, top, width, height of the LEDs in each picture, %
+const PT={h1:'Música que se vê.',sub:'Pixelify é uma peça de luz para o ambiente onde você ouve música. Mostra a capa, o título e a letra do que está tocando. Quando a música para, ela marca o tempo em silêncio.',see:'Experimente a tela',ask:'Peça o seu',s1h:'Primeiro, um objeto. Depois, uma tela.',s1p:'8.192 pontos de luz atrás de uma moldura discreta, numa cor feita para conviver com a parede. As capas viram pequenas pinturas em pixels, desenhadas de novo a cada música. Nenhuma noite é igual à outra.',s2h:'Ajuste o clima pelo celular.',s2p:'Esta é a tela real, com o mesmo software da peça. Toque nos controles e veja a resposta.',tLook:'Visual',tSong:'Música',tLight:'Luz',l1:'Detalhes da música',l1d:'Título, artista, álbum e o verso atual',l2:'Letra grande',l2d:'Mais espaço para as palavras',l3:'Só o relógio',l3d:'Hora, data e o tempo lá fora',s3h:'Depois das dez, só a hora.',s3p:'Ela diminui a luz quando você quiser, vira um relógio ou apaga por completo até de manhã. Feita para dividir o quarto com você.',s9h:'Em casa, entre uma planta e um bom livro.',s9p:'Fotos, não renderizações. Este é um Pixelify branco na luz da tarde, tocando junto com o ambiente.',s4h:'Seis acabamentos, um para a sua parede.',s4p:'Cada moldura é impressa e montada à mão. Escolha uma para ver esta página na cor dela.',s5h:'Na sua estante em minutos.',w1:'Ligue na tomada',w1d:'Leia o código na tela e escolha o seu Wi-Fi. Ela guarda até cinco redes.',w2:'Deixe com a sua cara',w2d:'Leia o código de novo, entre com o Google e conecte sua conta do Spotify. Nada para instalar.',w3:'Dê o play',w3d:'Ouça no celular, na caixa de som ou no computador, como sempre. O Pixelify acompanha.',s6h:'Os detalhes.',s7h:'Bom saber.',s8h:'Feito sob encomenda, à mão.',s8p:'Mande uma mensagem no Instagram contando como é o ambiente e qual acabamento você imagina.',legal:'Pixelify é um produto independente da Barba Productions. Não é fabricado, endossado nem patrocinado pelo Spotify. Spotify é uma marca registrada da Spotify AB. As músicas da tela interativa são fictícias. As imagens dos ambientes coloridos são renderizações; as fotos em casa são reais.'};
+const SPEC=[['Light','Luz','8,192 RGB points, 128 × 64','8.192 pontos RGB, 128 × 64'],['Size','Tamanho','27 × 14 × 5 cm','27 × 14 × 5 cm'],['Finishes','Acabamentos','Rose, mint, wood look, black, white, stone grey','Rosa, verde-menta, efeito madeira, preto, branco, cinza-pedra'],['Music','Música','Works with your Spotify account','Funciona com a sua conta do Spotify'],['Lyrics','Letras','In time with the music, when a timed version exists','No ritmo da música, quando há versão sincronizada'],['Without music','Sem música','Clock, date, weather and city','Relógio, data, clima e cidade'],['At night','À noite','Dim, clock only or fully dark, on your schedule','Luz baixa, só relógio ou apagada, nos seus horários'],['Wi-Fi','Wi-Fi','2.4 GHz, up to five networks','2,4 GHz, até cinco redes'],['Power','Energia','USB cable included. Power adapter not included','Cabo USB incluso. Adaptador de tomada não incluso']];
+const FAQ=[['Does it play the music?','Ela toca a música?','No. It has no speaker. Your music plays wherever you already listen, and Pixelify shows it.','Não. Ela não tem alto-falante. A música toca onde você já ouve, e o Pixelify mostra.'],['Does every song have lyrics?','Toda música tem letra?','No. When there is no timed version, the title, artist and album take the space instead.','Não. Quando não há versão sincronizada, o título, o artista e o álbum ocupam o espaço.'],['Can it stay on all night?','Pode ficar ligada a noite toda?','Yes. Set a low brightness, show only the clock, or have it turn off and wake up at the hours you choose.','Pode. Use pouco brilho, mostre só o relógio ou programe para apagar e acender nos horários que quiser.'],['Is the wood finish real wood?','O acabamento em madeira é madeira de verdade?','No. It is printed in a wood-look filament, with a warm, matte grain. The other five are solid colors.','Não. É impresso em filamento com efeito madeira, de veios quentes e foscos. Os outros cinco são cores lisas.'],['What comes in the box?','O que vem na caixa?','Pixelify and its USB cable. The power adapter is not included.','O Pixelify e o cabo USB. O adaptador de tomada não está incluso.']];
+const SONGS=[{id:0,t:'Window Seat',a:'Mina Vale',b:'Night Bus',d:192000,from:61000,len:26000,l:[[62000,'City lights go sliding by'],[66000,'I drew your name in the glass'],[70500,'Two more stops to go'],[74000,'nobody needs to ask'],[78000,'Keep my window seat'],[82000,'till the morning comes']]},{id:1,t:'Paper Suns',a:'The Low Tides',b:'Postcards from Nowhere',d:220000,from:84000,len:12000,l:[]},{id:2,t:'Garden FM',a:'Juno Park',b:'Bloom',d:171000,from:30000,len:16000,l:[[31000,'Leave the window open'],[35500,'let the radio bloom'],[40000,'one more song for the garden']]}];
+let lang=(localStorage.lang||navigator.language||'en').slice(0,2)==='pt'?'pt':'en',kase='pink';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],L=(e,p)=>lang==='pt'?p:e,EN={};$$('[data-t]').forEach(e=>EN[e.dataset.t]??=e.textContent);
+
+/* ---- The screen: the product's own drawing code ---- */
+const W=128,H=64,enc=new TextEncoder(),still=matchMedia('(prefers-reduced-motion: reduce)');let X=null,ART=null;
+const put=(p,s,n)=>{const b=enc.encode(s).subarray(0,n-1),m=new Uint8Array(X.memory.buffer);m.set(b,p);m[p+b.length]=0;return b.length+1};
+let grid;const small=document.createElement('canvas');small.width=W;small.height=H;const sc=small.getContext('2d'),im=sc.createImageData(W,H);
+class Screen{constructor(cv,plan){this.cv=cv;this.plan=plan;cv.width=W*6;cv.height=H*6;this.key='';this.seen=false;new IntersectionObserver(e=>{this.seen=e[0].isIntersecting}).observe(cv)}
+ // plan(now) -> {screen, song, pos, clock}. The code inside draws one screen at a time, so each one keeps its own last picture.
+ draw(now){const v=this.plan(now),k=v.screen+'/'+(v.screen?v.song.id:'');if(k!==this.key){if(this.key&&this.last){const s=n=>n!=='0',[a,i]=this.key.split('/'),b=String(v.screen);this.kind=s(a)&&s(b)?(i===String(v.song.id)?3:2):1;this.from=this.last;this.t0=now}this.key=k;this.since=now}
+  const s=v.song,c=v.clock;put(X.slot(0),s.t,256);put(X.slot(1),s.a,256);put(X.slot(2),s.b,256);[c.time,c.ap,c.date,c.temp,c.city].forEach((x,i)=>put(X.slot(3+i),x,256));
+  let at=X.words();const T=new Uint32Array(X.memory.buffer,X.times(),200);s.l.forEach(([ms,w],i)=>{T[i]=ms;at+=put(at,w,300)});X.setLyrics(s.l.length);new Uint8Array(X.memory.buffer).set(ART.subarray(s.id*8192,s.id*8192+8192),X.cover());
+  let p=1;if(this.from!==undefined&&this.t0&&!still.matches)p=Math.min(1,(now-this.t0)/1000/X.seconds(this.kind));
+  const go=pr=>X.draw(v.screen,v.pos,s.d,3|(c.night?4:0),c.w,c.sec,(now-this.since)/1000,this.kind||0,pr);
+  if(p<1&&this.from){const f=this.from;X.draw(f.screen,f.pos,f.song.d,3|(f.clock.night?4:0),f.clock.w,f.clock.sec,9,0,1);if(f.song!==s){put(X.slot(0),f.song.t,256);put(X.slot(1),f.song.a,256);put(X.slot(2),f.song.b,256);let q=X.words();f.song.l.forEach(([ms,w],i)=>{T[i]=ms;q+=put(q,w,300)});X.setLyrics(f.song.l.length);new Uint8Array(X.memory.buffer).set(ART.subarray(f.song.id*8192,f.song.id*8192+8192),X.cover());X.draw(f.screen,f.pos,f.song.d,3,f.clock.w,f.clock.sec,9,0,1);X.keep();put(X.slot(0),s.t,256);put(X.slot(1),s.a,256);put(X.slot(2),s.b,256);at=X.words();s.l.forEach(([ms,w],i)=>{T[i]=ms;at+=put(at,w,300)});X.setLyrics(s.l.length);new Uint8Array(X.memory.buffer).set(ART.subarray(s.id*8192,s.id*8192+8192),X.cover())}else X.keep();go(p)}else{go(1);this.last=v;this.from=undefined}
+  const px=new Uint16Array(X.memory.buffer,X.pixels(),W*H),d=im.data;for(let i=0;i<W*H;i++){const q=px[i];d[i*4]=(q>>11)*8.226;d[i*4+1]=((q>>5)&63)*4.048;d[i*4+2]=(q&31)*8.226;d[i*4+3]=255}sc.putImageData(im,0,0);
+  const o=this.cv.getContext('2d');o.imageSmoothingEnabled=false;o.drawImage(small,0,0,W*6,H*6);o.fillStyle=grid||=dots(o);o.fillRect(0,0,W*6,H*6)}}
+function dots(o){const m=document.createElement('canvas');m.width=m.height=6;const x=m.getContext('2d');x.fillStyle='#08080a';x.fillRect(0,0,6,6);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(3,3,2.75,0,7);x.fill();return o.createPattern(m,'repeat')}
+const clock=(min,sec,night)=>({time:lang==='pt'?String(min/60|0).padStart(2,'0')+':'+String(min%60).padStart(2,'0'):((min/60|0)+11)%12+1+':'+String(min%60).padStart(2,'0'),ap:lang==='pt'?'':min<720?'AM':'PM',date:lang==='pt'?'Sex, 25 Dez':'Fri, Dec 25',temp:lang==='pt'?'24°':'76°',city:'Miami',w:2,sec,night});
+const TOUR=[{s:0,ms:6000},{s:1,k:0,ms:22000},{s:1,k:1,ms:9000},{s:2,k:2,ms:15000}],total=TOUR.reduce((a,x)=>a+x.ms,0);
+const tour=now=>{let t=(now+6000)%total,i=0;while(t>=TOUR[i].ms){t-=TOUR[i].ms;i++}if(still.matches){i=1;t=11000}const x=TOUR[i],s=SONGS[x.k??0];return{screen:x.s,song:s,pos:s.from+t,clock:clock(1108,(now/1000|0)%60,false)}};
+const mood={look:1,song:0,min:1080,light:false};
+const modeAt=m=>{const q=(m-420+1440)%1440;return q>=990?'off':q>=900?'clock':q>=840?'dim':'day'};
+const live=now=>{const s=SONGS[mood.song],m=mood.light?modeAt(mood.min):'day';return{screen:m==='clock'||m==='off'?0:mood.look,song:s,pos:s.from+(still.matches?10000:now%s.len),clock:clock(mood.min%1440,(now/1000|0)%60,mood.min%1440>=1140||mood.min%1440<400)}};
+const night=now=>({screen:0,song:SONGS[0],pos:0,clock:clock(1367,(now/1000|0)%60,true)});
+const screens=$$('.led').map(c=>new Screen(c,c.closest('#stage')?live:c.closest('#nightRoom')?night:tour));
+Promise.all([fetch('assets/preview.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)),fetch('assets/covers.565').then(r=>r.arrayBuffer())]).then(([w,a])=>{X=w.instance.exports;X._initialize();ART=new Uint8Array(a);const f=()=>{const n=performance.now();if(!document.hidden)screens.forEach(s=>s.seen&&s.draw(n));setTimeout(f,still.matches?1000:50)};f()});
+
+/* ---- Rooms ---- */
+$$('.room').forEach(r=>{const[l,t,w,h]=PLACE[r.dataset.view||'wide'];Object.assign(r.querySelector('.led').style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%'})});
+function setCase(k,first){kase=k;document.documentElement.dataset.case=k;$$('.room[data-view]').forEach(r=>{const img=r.querySelector('img'),src='assets/'+r.dataset.view+'-'+k+'.jpg';if(first){img.src=src;return}const n=new Image();n.className='next';n.alt='';n.src=src;n.decode().catch(()=>{}).then(()=>{if(kase!==k)return;img.after(n);requestAnimationFrame(()=>{n.style.opacity=1});setTimeout(()=>{img.src=src;n.remove()},still.matches?0:850)})});
+ $$('#swatches button,#caseGrid button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#caseName').textContent=L(...CASES.find(c=>c[0]===k).slice(2));document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--wall')}
+
+/* ---- Words and controls ---- */
+function light(){const m=mood.light?modeAt(mood.min):'day',i=$('#stage img'),c=$('#stage .led'),h=mood.min%1440,dark=!mood.light?0:Math.min(1,Math.max(0,(mood.min-1080)/180))*(mood.min>1770?Math.max(0,1-(mood.min-1770)/90):1);
+ $$('#stage img').forEach(x=>{x.style.filter=`brightness(${1-dark*.72}) saturate(${1-dark*.35})`});c.style.filter=`brightness(${{day:1,dim:.6,clock:.45,off:0}[m]})`;
+ $('#hour').textContent=clock(h,0).time+(lang==='pt'?'':' '+clock(h,0).ap);$('#mode').textContent={day:L('Full light','Luz normal'),dim:L('Dim','Luz baixa'),clock:L('Clock only','Só o relógio'),off:L('Dark','Apagada')}[m];
+ $('#steps').replaceChildren(...[['dim',L('Dim from','Luz baixa a partir de'),1260],['clock',L('Clock only from','Só o relógio a partir de'),1320],['off',L('Dark from','Apagada a partir de'),1410],['day',L('Awake again at','Acende de novo às'),420]].map(([k,t,a])=>{const l=document.createElement('li');if(k===m&&(k!=='day'||h<720&&h>=420))l.className='on';const q=clock(a,0);l.append(t,Object.assign(document.createElement('b'),{textContent:q.time+(q.ap?' '+q.ap:''),style:'font-weight:500'}));return l}))}
+function words(){document.documentElement.lang=lang==='pt'?'pt-BR':'en';$$('[data-t]').forEach(e=>e.textContent=lang==='pt'?PT[e.dataset.t]??EN[e.dataset.t]:EN[e.dataset.t]);$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));document.title=L('Pixelify, music made visible','Pixelify, música que se vê');
+ $('#swatches').replaceChildren(...CASES.map(([k,c,e,p])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-label',L(e,p));const i=document.createElement('i');c==='wood'?i.className='woodc':i.style.setProperty('--c',c);b.append(i);b.onclick=()=>setCase(k);return b}));
+ $('#caseGrid').replaceChildren(...CASES.map(([k,,e,p])=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;const i=new Image(1200,800);i.loading='lazy';i.src='assets/card-'+k+'.jpg';i.alt='';const s=document.createElement('span');s.textContent=L(e,p);b.append(i,s);b.onclick=()=>{setCase(k)};return b}));
+ $('#specs').replaceChildren(...SPEC.map(([a,b,c,d])=>{const r=document.createElement('tr'),h=document.createElement('th');h.scope='row';h.textContent=L(a,b);const t=document.createElement('td');t.className='soft';t.textContent=L(c,d);r.append(h,t);return r}));
+ $('#faq').replaceChildren(...FAQ.map(([a,b,c,d])=>{const e=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');s.textContent=L(a,b);p.className='soft';p.textContent=L(c,d);e.append(s,p);return e}));
+ $('#t-song').replaceChildren(...SONGS.map((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===mood.song);const t=document.createElement('b'),d=document.createElement('span');t.textContent=s.t;d.textContent=s.a+(s.l.length?'':L(', no lyrics found',', sem letra'));b.append(t,d);b.onclick=()=>{mood.song=i;if(!mood.look)look(1);[...$('#t-song').children].forEach((x,k)=>x.setAttribute('aria-pressed',k===i))};return b}));
+ setCase(kase,true);light();clipWord()}
+const look=v=>{mood.look=v;$$('[data-look]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.look===v))};
+$$('[data-look]').forEach(b=>b.onclick=()=>look(+b.dataset.look));
+$$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('#t-'+x.dataset.tab).hidden=!on});mood.light=b.dataset.tab==='light';mood.min=mood.light?1080+ +$('#eve').value:1108;light()});
+$('#eve').oninput=e=>{mood.min=1080+ +e.target.value;light()};
+$$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.lang=lang;words()});
+/* The clip plays only while it is on screen, and never by itself with reduced motion. */
+const clip=$('#clip'),clipBtn=$('#clipBtn');let wanted=!still.matches;
+const clipWord=()=>{clipBtn.textContent=clip.paused?L('Play clip','Ver vídeo'):L('Pause','Pausar')};
+['play','pause'].forEach(e=>clip.addEventListener(e,clipWord));
+clipBtn.onclick=()=>{wanted=clip.paused;wanted?clip.play().catch(()=>{}):clip.pause()};
+new IntersectionObserver(e=>{e[0].isIntersecting&&wanted?clip.play().catch(()=>{}):clip.pause()},{threshold:.35}).observe(clip);
+
+mood.min=1108;words();
+</script>
+</body>
+</html>

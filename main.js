@@ -2,6 +2,9 @@
 // ───────────────────────── EDIT HERE ─────────────────────────
 // Main products (carousel). "img" is optional: put a photo in assets/products/ and set e.g. img: 'assets/products/porcodesktop.jpg'
 const PRODUCTS = [
+  { mono: 'PX', chip: 'Wi-Fi · LED · new', name: 'Pixelify', url: 'https://barbaproductions.com/pixelify/', img: 'assets/products/pixelify/card.jpg',
+    en: { desc: 'A light piece for the room where you listen: the cover, the title and the lyrics of the song that is playing, and a quiet clock when the music stops.', cta: 'barbaproductions.com/pixelify' },
+    pt: { desc: 'Uma peça de luz para o ambiente onde você ouve música: a capa, o título e a letra do que está tocando, e um relógio discreto quando a música para.', cta: 'barbaproductions.com/pixelify' } },
   { mono: 'PD', chip: 'Wi-Fi · touch', name: 'PorcoDesktop', url: 'https://www.porcodesktop.com.br/', img: 'assets/products/porcodesktop/duo.jpg',
     en: { desc: 'A connected desk clock for Palmeiras fans: date, time and the next match with a countdown. At kick-off it switches to Live mode.', cta: 'porcodesktop.com.br' },
     pt: { desc: 'Relógio de mesa conectado para o torcedor palmeirense: data, hora e o próximo jogo com contagem regressiva. No apito inicial, entra no modo Ao Vivo.', cta: 'porcodesktop.com.br' } },
