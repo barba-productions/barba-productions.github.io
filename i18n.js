@@ -51,9 +51,11 @@ window.I18N = {
     'lab.gt.tag': 'pwa · training',
     'lab.gt.d': 'Interval timer for HIIT, Tabata, yoga and stretching with a huge color-coded clock. Free, works offline and installs like an app.',
     'lab.gg.d': 'Runs the workouts you build in GymTimer on your Garmin watch: full-screen phase colors, progressive counters, vibration and beeps. Link it with a code.',
-    'print.kicker': '// 3d_print · layer',
+    'print.kicker': '// 3d_print',
     'print.title': 'Fresh off the print bed',
     'print.lead': 'Mounts, cases and parts from my projects, free to download.',
+    'print.cap': 'PorcoDesktop, from CAD to desk', 'print.play': 'play', 'print.pause': 'pause',
+    'print.alt': 'From the 3D drawing to the finished device: the case is designed, the electronics are tested, the parts are printed and assembled. No sound.',
     'insta.title': 'Straight from the workbench',
     'insta.follow': 'follow @barba.productions ↗'
   },
@@ -107,9 +109,11 @@ window.I18N = {
     'lab.gt.tag': 'pwa · treino',
     'lab.gt.d': 'Timer de intervalos para HIIT, Tabata, yoga e alongamento com um relógio gigante colorido. Gratuito, funciona offline e se instala como app.',
     'lab.gg.d': 'Roda no relógio Garmin os treinos que você monta no GymTimer: tela colorida por fase, contadores progressivos, vibração e bipes. A ligação é feita com um código.',
-    'print.kicker': '// impressão_3d · camada',
+    'print.kicker': '// impressão_3d',
     'print.title': 'Direto da mesa de impressão',
     'print.lead': 'Suportes, cases e peças dos meus projetos, livres para baixar.',
+    'print.cap': 'PorcoDesktop, do CAD à mesa', 'print.play': 'ver vídeo', 'print.pause': 'pausar',
+    'print.alt': 'Do desenho 3D ao aparelho pronto: a case é projetada, a eletrônica é testada, as peças são impressas e montadas. Sem som.',
     'insta.title': 'Direto da bancada',
     'insta.follow': 'seguir @barba.productions ↗'
   }

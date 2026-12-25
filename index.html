@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612251742">
+<link rel="stylesheet" href="styles.css?v=202612251851">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -135,7 +135,7 @@
   <!-- 3D PRINT -->
   <section class="wrap print" id="print">
     <div class="print-text">
-      <p class="mono accent"><span data-i18n="print.kicker">// 3d_print · layer</span> <span id="layerTxt">150/150</span></p>
+      <p class="mono accent"><span data-i18n="print.kicker">// 3d_print</span></p>
       <h2 data-i18n="print.title">Fresh off the print bed</h2>
       <p class="lead" data-i18n="print.lead">Mounts, cases and parts from my projects, free to download.</p>
       <div class="cta">
@@ -143,22 +143,11 @@
         <a class="btn btn-line" href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables ↗</a>
       </div>
     </div>
-    <div class="printer-wrap" aria-hidden="true">
-      <!-- open-frame CoreXY printer (P1P style) printing the B of the logo -->
-      <div class="p1p">
-        <div class="spool"><i></i></div>
-        <div class="frame">
-          <div class="rail"></div>
-          <div class="head" id="pHead"><div class="carriage" id="pCarriage"><i class="fan"></i><i class="nozzle"></i><i class="glow" id="pGlow"></i></div></div>
-          <div class="zrod l"></div><div class="zrod r"></div>
-          <div class="bedz" id="pBed">
-            <div class="part" id="pPart"><img src="assets/logo/gear.png" alt="" width="640" height="640"><i class="lines"></i></div>
-            <div class="pbed"></div>
-          </div>
-        </div>
-        <div class="base"><span class="mono" id="pPct">100%</span></div>
-      </div>
-    </div>
+    <figure class="making">
+      <video id="making" muted loop playsinline preload="none" poster="assets/print/making.jpg" width="720" height="960" aria-label="From the 3D drawing to the finished device: the case is designed, the electronics are tested, the parts are printed and assembled. No sound."><source src="assets/print/making.mp4" type="video/mp4"></video>
+      <button type="button" class="mono" id="makingBtn"></button>
+      <figcaption class="mono" data-i18n="print.cap">PorcoDesktop, from CAD to desk</figcaption>
+    </figure>
   </section>
 
   <!-- INSTAGRAM -->
@@ -189,7 +178,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=202612251742"></script>
-<script src="main.js?v=202612251742"></script>
+<script src="i18n.js?v=202612251851"></script>
+<script src="main.js?v=202612251851"></script>
 </body>
 </html>
