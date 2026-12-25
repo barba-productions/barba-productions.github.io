@@ -2,7 +2,7 @@
 // ───────────────────────── EDIT HERE ─────────────────────────
 // Main products (carousel). "img" is optional: put a photo in assets/products/ and set e.g. img: 'assets/products/porcodesktop.jpg'
 const PRODUCTS = [
-  { mono: 'PX', chip: 'Wi-Fi · LED · new', name: 'Pixelify', url: 'https://barbaproductions.com/pixelify/', img: 'assets/products/pixelify/card.jpg',
+  { mono: 'PX', chip: 'Wi-Fi · LED · new', name: 'Pixelify', url: 'https://barbaproductions.com/pixelify/', img: 'assets/products/pixelify/song.jpg',
     en: { desc: 'A light piece for the room where you listen: the cover, the title and the lyrics of the song that is playing, and a quiet clock when the music stops.', cta: 'barbaproductions.com/pixelify' },
     pt: { desc: 'Uma peça de luz para o ambiente onde você ouve música: a capa, o título e a letra do que está tocando, e um relógio discreto quando a música para.', cta: 'barbaproductions.com/pixelify' } },
   { mono: 'PD', chip: 'Wi-Fi · touch', name: 'PorcoDesktop', url: 'https://www.porcodesktop.com.br/', img: 'assets/products/porcodesktop/duo.jpg',
@@ -135,8 +135,6 @@ const INSTAGRAM = [
   flow.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); });
   document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : restart());
 
-  const storyProduct = $('#storyProduct');
-
   /* ---------- 3D printer printing the gear (simplified logo) ---------- */
   // time-based, so it also plays where the page itself does not scroll (e.g. inside an app preview);
   // it only runs while the printer is on screen
@@ -204,10 +202,6 @@ const INSTAGRAM = [
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; io ? io.observe(el) : el.classList.add('in'); });
 
   /* ---------- scroll engine ---------- */
-  const story = $('#process'), stage = story.querySelector('.story-stage');
-  const steps = [...document.querySelectorAll('#steps li')];
-  const live = [...document.querySelectorAll('#panelLive path')];
-  const code = [...document.querySelectorAll('#code i')];
   const board = $('#board'), chip = board.querySelector('.chip');
   const bar = $('#progress');
   let ticking = false;
@@ -223,20 +217,6 @@ const INSTAGRAM = [
     const s = still ? 0 : Math.min(sy, 900);
     board.style.transform = 'rotateX(' + (55 - s * 0.02) + 'deg) rotateZ(' + (-35 + s * 0.06) + 'deg) translateY(' + (-s * 0.1) + 'px)';
     chip.style.transform = 'translateZ(' + (26 + s * 0.05) + 'px) rotate(' + (still ? 0 : sy * 0.4) + 'deg)';
-
-    // story: 0..4
-    const r = story.getBoundingClientRect();
-    const sticky = getComputedStyle(stage).position === 'sticky';
-    const p = still || !sticky ? 1 : clamp((80 - r.top) / Math.max(1, r.height - stage.offsetHeight));
-    const q = p * 4, cur = Math.min(3, Math.floor(q));
-    steps.forEach((li, i) => { li.classList.toggle('on', i <= cur); li.classList.toggle('cur', i === cur); });
-    live.forEach((path) => path.style.strokeDashoffset = 340 * (1 - clamp(q - 0.6)));
-    code.forEach((c, j) => { c.style.transformOrigin = 'left'; c.style.transform = 'scaleX(' + clamp((q - 1.6 - j * 0.15) / 0.5) + ')'; });
-    // step 4: the finished product (PorcoDesktop) turns in from the side
-    const w = clamp((q - 2.6) / 1.2), e = 1 - Math.pow(1 - w, 3), k = 1 - e;
-    storyProduct.style.opacity = 0.06 + 0.94 * e;
-    storyProduct.style.transform = 'perspective(700px) translateY(' + k * 90 + 'px) rotateY(' + k * -75 + 'deg) scale(' + (0.7 + 0.3 * e) + ')';
-
   }
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true });
