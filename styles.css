@@ -170,7 +170,7 @@ a.mini:hover{color:var(--text);border-color:var(--accent);box-shadow:0 20px 40px
   .js .reveal{opacity:1;transform:none}
   .board{transform:rotateX(55deg) rotateZ(-35deg) !important}
   /* products: horizontal swipe list instead of the 3D coverflow */
-  .flow{height:auto;perspective:none;overflow-x:auto;overflow-y:hidden;display:flex;gap:16px;padding:10px 24px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .flow{height:auto;perspective:none;touch-action:auto;overflow-x:auto;overflow-y:hidden;display:flex;gap:16px;padding:10px 24px 24px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
   .card{position:relative;left:auto;top:auto;margin:0;flex:0 0 min(82vw,360px);height:auto;min-height:460px;scroll-snap-align:center;box-shadow:none}
   .flow-ctrl{display:none}
   /* instagram: one swipeable row each, no duplicates */

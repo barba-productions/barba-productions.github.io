@@ -82,7 +82,7 @@ const INSTAGRAM = [
       a.className = 'card';
       a.setAttribute('aria-roledescription', 'slide');
       a.setAttribute('aria-label', (i + 1) + ' / ' + PRODUCTS.length + ': ' + p.name);
-      const screen = p.img ? '<img src="' + p.img + '" alt="' + p.name + '">' : '<b>' + p.mono + '</b>';
+      const screen = p.img ? '<img src="' + p.img + '" alt="' + p.name + '" draggable="false">' : '<b>' + p.mono + '</b>';
       a.innerHTML = '<div class="screen">' + screen + '<span class="chiptag">' + p.chip + '</span></div>' +
         '<h3>' + p.name + '</h3><p>' + t.desc + '</p>' +
         (p.url ? '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener">' + t.cta + ' ↗</a>' : '');
@@ -120,7 +120,7 @@ const INSTAGRAM = [
   }
   function go(i) {
     active = (i + cards.length) % cards.length; renderFlow(); restart();
-    if (reduce.matches && cards[active]) flow.scrollTo({ left: cards[active].offsetLeft - flow.offsetLeft - 16, behavior: 'auto' });
+    if (reduce.matches && cards[active]) flow.scrollTo({ left: cards[active].offsetLeft - flow.offsetLeft - (flow.clientWidth - cards[active].offsetWidth) / 2, behavior: 'auto' });
   }
   function restart() { clearInterval(timer); if (!reduce.matches) timer = setInterval(() => go(active + 1), 5000); }
   $('#prev').addEventListener('click', () => go(active - 1));
@@ -131,7 +131,15 @@ const INSTAGRAM = [
   flow.tabIndex = 0;
   flow.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(active - 1); if (e.key === 'ArrowRight') go(active + 1); });
   let sx = null;
-  flow.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+  flow.addEventListener('pointerdown', (e) => { sx = reduce.matches ? null : e.clientX; }); // calm mode scrolls by itself
+  flow.addEventListener('pointercancel', () => { sx = null; });
+  // calm mode: the numbers follow the card in the middle of the screen
+  flow.addEventListener('scroll', () => {
+    if (!reduce.matches || !cards.length) return;
+    const mid = flow.scrollLeft + flow.clientWidth / 2, at = (c) => Math.abs(c.offsetLeft - flow.offsetLeft + c.offsetWidth / 2 - mid);
+    const near = cards.reduce((best, c, i) => at(c) < at(cards[best]) ? i : best, 0);
+    if (near !== active) { active = near; tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === active))); }
+  }, { passive: true });
   flow.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1)); });
   document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : restart());
 
