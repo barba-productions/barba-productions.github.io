@@ -6,17 +6,38 @@
 <title>Barba Productions — From firmware to gear</title>
 <meta name="claude:search" content="Bilingual (English and Portuguese) portfolio website for Barba Productions, a maker of electronics, firmware, watch apps and 3D-printable parts. Dark circuit-board look with a 3D product carousel, scroll animations that rebuild the logo, a layer-by-layer 3D print effect and an Instagram strip.">
 <meta name="description" content="Barba Productions: inventions by a mechatronics engineer — connected clocks, AIS displays, Garmin watch faces, web apps and 3D-printable parts.">
-<meta property="og:title" content="Barba Productions">
-<meta property="og:description" content="Inventions from the workbench: electronics, firmware, apps and 3D printing.">
+<link rel="canonical" href="https://barbaproductions.com/">
+<meta name="author" content="Barba Productions">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Barba Productions">
+<meta property="og:title" content="Barba Productions — From firmware to gear">
+<meta property="og:description" content="Inventions from the workbench: connected clocks, LED displays, Garmin watch apps, web apps and 3D-printable parts.">
 <meta property="og:image" content="https://barbaproductions.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Barba Productions logo on a dark circuit board">
 <meta property="og:url" content="https://barbaproductions.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Barba Productions — From firmware to gear">
+<meta name="twitter:description" content="Inventions from the workbench: connected clocks, LED displays, Garmin watch apps, web apps and 3D-printable parts.">
+<meta name="twitter:image" content="https://barbaproductions.com/assets/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://barbaproductions.com/#org","name":"Barba Productions","url":"https://barbaproductions.com/",
+"logo":"https://barbaproductions.com/assets/logo/logo.png",
+"sameAs":["https://www.instagram.com/barba.productions/","https://makerworld.com/en/@barba.prod","https://www.printables.com/@BarbaProd_900726","https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps"]},
+{"@type":"WebSite","@id":"https://barbaproductions.com/#site","url":"https://barbaproductions.com/","name":"Barba Productions","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://barbaproductions.com/#org"}}
+]}
+</script>
 <meta name="theme-color" content="#07181A">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612251851">
+<link rel="stylesheet" href="styles.css?v=202612251945">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -28,7 +49,7 @@
       <img src="assets/logo/logo.png" alt="Barba Productions" width="1400" height="402">
     </a>
     <nav class="links" aria-label="Main">
-      <a href="#products" data-i18n="nav.products">./products</a>
+      <a href="#products" data-i18n="nav.products">./projects</a>
       <a href="#lab" data-i18n="nav.lab">./lab</a>
       <a href="#print" data-i18n="nav.print">./3d-print</a>
     </nav>
@@ -37,6 +58,7 @@
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="pt" aria-pressed="false">PT</button>
       </div>
+      <a class="btn btn-line nav-ciq" href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener">connect iq ↗</a>
       <a class="btn btn-solid" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">instagram ↗</a>
     </div>
   </div>
@@ -51,7 +73,7 @@
       <h1 data-i18n-html="hero.title">From firmware<br>to <span class="accent">gear.</span></h1>
       <p class="lead" data-i18n="hero.lead">The portfolio of a mechatronics engineer. His hobby: microcontrollers, displays, smartwatch apps and 3D-printed parts. Everything starts here, with an idea.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="#products" data-i18n="hero.cta1">see products</a>
+        <a class="btn btn-solid" href="#products" data-i18n="hero.cta1">see projects</a>
         <a class="btn btn-line" href="#print" data-i18n="hero.cta2">3D print files</a>
       </div>
       <div class="latest">
@@ -141,9 +163,13 @@
       <p class="mono accent"><span data-i18n="print.kicker">// 3d_print</span></p>
       <h2 data-i18n="print.title">Fresh off the print bed</h2>
       <p class="lead" data-i18n="print.lead">Mounts, cases and parts from my projects, free to download.</p>
-      <div class="cta">
-        <a class="btn btn-solid" href="https://makerworld.com/en/@barba.prod" target="_blank" rel="noopener">MakerWorld ↗</a>
-        <a class="btn btn-line" href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables ↗</a>
+      <div class="profiles">
+        <a class="profile" href="https://makerworld.com/en/@barba.prod" target="_blank" rel="noopener">
+          <span class="p-name">MakerWorld</span><span class="p-handle mono">@barba.prod</span><span class="p-go mono" data-i18n="print.go">see models ↗</span>
+        </a>
+        <a class="profile" href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">
+          <span class="p-name">Printables</span><span class="p-handle mono">@BarbaProd_900726</span><span class="p-go mono" data-i18n="print.go">see models ↗</span>
+        </a>
       </div>
     </div>
     <figure class="making">
@@ -173,15 +199,16 @@
   <div class="wrap foot-inner">
     <a class="plate plate-lg" href="#top"><img src="assets/logo/logo.png" alt="Barba Productions" width="1400" height="402"></a>
     <nav class="foot-links mono" aria-label="Elsewhere">
-      <a href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://makerworld.com/en/@barba.prod" target="_blank" rel="noopener">MakerWorld</a>
-      <a href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables</a>
+      <a href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">Instagram <span class="muted">@barba.productions</span></a>
+      <a href="https://makerworld.com/en/@barba.prod" target="_blank" rel="noopener">MakerWorld <span class="muted">@barba.prod</span></a>
+      <a href="https://www.printables.com/@BarbaProd_900726" target="_blank" rel="noopener">Printables <span class="muted">@BarbaProd_900726</span></a>
+      <a href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener">Garmin Connect IQ</a>
     </nav>
     <p class="mono muted">© <span id="year">2026</span> Barba Productions · barbaproductions.com</p>
   </div>
 </footer>
 
-<script src="i18n.js?v=202612251851"></script>
-<script src="main.js?v=202612251851"></script>
+<script src="i18n.js?v=202612251945"></script>
+<script src="main.js?v=202612251945"></script>
 </body>
 </html>
