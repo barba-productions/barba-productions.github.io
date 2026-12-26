@@ -43,7 +43,7 @@ h2{font-size:clamp(32px,4vw,46px);line-height:1.1}
 .lang button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 
 /* HERO */
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:72px;padding-bottom:96px;min-height:calc(100vh - 70px)}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:64px;padding-bottom:72px;min-height:min(calc(100vh - 70px),860px)}
 .hero-text{flex:1 1 480px;min-width:0}
 .hero h1{font-size:clamp(48px,7vw,80px);line-height:1;margin:22px 0 0}
 .hero .lead{margin-top:26px}
@@ -161,3 +161,15 @@ a.mini:hover{color:var(--text);border-color:var(--accent);box-shadow:0 20px 40px
   .post[aria-hidden="true"]{display:none}
   .post:hover img{transform:none}
 }
+
+/* hero: latest builds strip */
+.latest{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)}
+.latest-k{font-size:13px;color:var(--muted);margin:0 0 12px}
+.latest-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lcard{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s;min-width:0}
+.lcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.lcard img{width:46px;height:46px;flex:none;border-radius:6px;object-fit:cover}
+.lcard span{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.lcard b{font-size:14px}
+.lcard small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:620px){.latest-row{grid-template-columns:1fr}}
