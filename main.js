@@ -20,7 +20,7 @@ const PRODUCTS = [
   { mono: 'VW', chip: 'ESP32 · AIS', name: 'Vessel Wall', url: 'https://barbaproductions.com/vessel-wall/', img: 'assets/products/vesselwall/card.jpg',
     en: { desc: 'Wall display showing the ships around you in real time, from AIS data.', cta: 'barbaproductions.com/vessel-wall' },
     pt: { desc: 'Display de parede com os navios ao redor em tempo real, a partir de dados AIS.', cta: 'barbaproductions.com/vessel-wall' } },
-  { mono: 'BD', chip: 'Wi-Fi · any team', name: 'BarbaDesktop', url: 'https://barbaproductions.com/barbadesktop/', img: 'assets/products/barbadesktop/card.jpg',
+  { mono: 'BD', chip: 'Wi-Fi · any team', name: 'BarbaDesktop', url: 'https://barbaproductions.com/barbadesktop/', img: 'assets/products/barbadesktop/card.jpg?v=2',
     en: { desc: 'The PorcoDesktop clock made for any team: clubs, national teams and colleges, with the next match and a countdown.', cta: 'barbaproductions.com/barbadesktop' },
     pt: { desc: 'O relógio do PorcoDesktop feito para qualquer time: clubes, seleções e universidades, com o próximo jogo e a contagem regressiva.', cta: 'barbaproductions.com/barbadesktop' } },
   { mono: 'QT', chip: 'web app · quiz', name: 'Que time é o teu?', url: 'https://quetimeteu.barbaproductions.com/', img: 'assets/products/quetimeteu/screen.jpg',
