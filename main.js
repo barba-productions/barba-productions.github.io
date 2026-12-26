@@ -21,8 +21,8 @@ const PRODUCTS = [
     en: { desc: 'Wall display showing the ships around you in real time, from AIS data.', cta: 'barbaproductions.com/vessel-wall' },
     pt: { desc: 'Display de parede com os navios ao redor em tempo real, a partir de dados AIS.', cta: 'barbaproductions.com/vessel-wall' } },
   { mono: 'BD', chip: 'Wi-Fi · any team', name: 'BarbaDesktop', url: 'https://barbaproductions.com/barbadesktop/', img: 'assets/products/barbadesktop/card.jpg?v=2',
-    en: { desc: 'The PorcoDesktop clock made for any team: clubs, national teams and colleges, with the next match and a countdown.', cta: 'barbaproductions.com/barbadesktop' },
-    pt: { desc: 'O relógio do PorcoDesktop feito para qualquer time: clubes, seleções e universidades, com o próximo jogo e a contagem regressiva.', cta: 'barbaproductions.com/barbadesktop' } },
+    en: { desc: 'The desk clock that shows the next match, the countdown and a heads-up when the ball is rolling. Handmade, by a fan for fans.', cta: 'barbaproductions.com/barbadesktop' },
+    pt: { desc: 'O relógio de mesa que mostra o próximo jogo, a contagem regressiva e o aviso de bola rolando. Feito à mão, de torcedor para torcedor.', cta: 'barbaproductions.com/barbadesktop' } },
   { mono: 'QT', chip: 'web app · quiz', name: 'Que time é o teu?', url: 'https://quetimeteu.barbaproductions.com/', img: 'assets/products/quetimeteu/screen.jpg',
     en: { desc: 'Quiz about Brazilian Série A players: guess each player\'s club from photo, name, shirt number and position. Three lives and one skip.', cta: 'play now' },
     pt: { desc: 'Quiz dos jogadores do Brasileirão Série A: descubra o time de cada um pela foto, nome, camisa e posição. Três vidas e um pulo.', cta: 'jogar agora' } }
