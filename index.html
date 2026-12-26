@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612251958">
+<link rel="stylesheet" href="styles.css?v=202612252140">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -50,6 +50,7 @@
     </a>
     <nav class="links" aria-label="Main">
       <a href="#products" data-i18n="nav.products">./projects</a>
+      <a href="#garmin">./garmin</a>
       <a href="#lab" data-i18n="nav.lab">./lab</a>
       <a href="#print" data-i18n="nav.print">./3d-print</a>
     </nav>
@@ -71,7 +72,7 @@
     <div class="hero-text">
       <p class="mono accent">&gt; barba.init() <span class="cursor">▍</span></p>
       <h1 data-i18n-html="hero.title">From firmware<br>to <span class="accent">gear.</span></h1>
-      <p class="lead" data-i18n="hero.lead">The portfolio of a mechatronics engineer. His hobby: microcontrollers, displays, smartwatch apps and 3D-printed parts. Everything starts here, with an idea.</p>
+      <p class="lead" data-i18n="hero.lead">Weekend projects from a mechatronics engineer: microcontrollers, displays, smartwatch apps and 3D-printed parts. From idea to workbench.</p>
       <div class="cta">
         <a class="btn btn-solid" href="#products" data-i18n="hero.cta1">see projects</a>
         <a class="btn btn-line" href="#print" data-i18n="hero.cta2">3D print files</a>
@@ -81,7 +82,7 @@
         <div class="latest-row">
           <a class="lcard" href="https://barbaproductions.com/pixelify/" target="_blank" rel="noopener"><img src="assets/products/pixelify/song.jpg" alt="" loading="lazy"><span><b>Pixelify</b><small data-i18n="hero.l1">Music on LEDs</small></span></a>
           <a class="lcard" href="https://barbaproductions.com/vessel-wall/" target="_blank" rel="noopener"><img src="assets/products/vesselwall/card.jpg" alt="" loading="lazy"><span><b>Vessel Wall</b><small data-i18n="hero.l2">Live AIS display</small></span></a>
-          <a class="lcard" href="https://quickbox.barbaproductions.com/" target="_blank" rel="noopener"><img src="assets/products/quickbox/card.jpg" alt="" loading="lazy"><span><b>QuickBox</b><small data-i18n="hero.l3">Box size by photo</small></span></a>
+          <a class="lcard" href="https://barbaproductions.com/barbadesktop/" target="_blank" rel="noopener"><img src="assets/products/barbadesktop/card.jpg" alt="" loading="lazy"><span><b>BarbaDesktop</b><small data-i18n="hero.l3">Clock for any team</small></span></a>
         </div>
       </div>
     </div>
@@ -114,6 +115,46 @@
     </div>
   </section>
 
+  <!-- GARMIN: watch apps and faces -->
+  <section class="garmin" id="garmin">
+    <div class="wrap">
+      <div class="garmin-head">
+        <div>
+          <p class="mono accent">// connect_iq/</p>
+          <h2 data-i18n="garmin.title">On your wrist</h2>
+          <p class="lead" data-i18n="garmin.lead">Garmin watch faces and apps, free on the Connect IQ Store.</p>
+        </div>
+        <a class="btn btn-line" href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener" data-i18n="garmin.all">all apps on Connect IQ ↗</a>
+      </div>
+      <div class="gstrip">
+        <a class="gapp reveal" href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener">
+          <div class="g-img"><img src="assets/garmin/tide-app.jpg" alt="Tide Captain for Garmin" loading="lazy" width="360" height="360"><span class="g-badge mono" data-i18n="garmin.soon">coming soon</span></div>
+          <strong>Tide Captain</strong><span class="g-sub" data-i18n="lab.g.tide1">Tides &amp; Glance</span><span class="g-kind mono">watch app + glance</span>
+        </a>
+        <a class="gapp reveal" href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener">
+          <div class="g-img"><img src="assets/garmin/tide-face.jpg" alt="Tide Captain for Garmin" loading="lazy" width="360" height="360"><span class="g-badge mono" data-i18n="garmin.soon">coming soon</span></div>
+          <strong>Tide Captain</strong><span class="g-sub" data-i18n="lab.g.tide2">Watch Face</span><span class="g-kind mono">watch face</span>
+        </a>
+        <a class="gapp reveal" href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener">
+          <div class="g-img"><img src="assets/garmin/barba-face.jpg" alt="Barba Watch Face for Garmin" loading="lazy" width="360" height="360"><span class="g-badge mono" data-i18n="garmin.soon">coming soon</span></div>
+          <strong>Barba Watch Face</strong><span class="g-sub" data-i18n="lab.g.barba">Weather, sun and tides</span><span class="g-kind mono">watch face</span>
+        </a>
+        <a class="gapp reveal" href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" target="_blank" rel="noopener">
+          <div class="g-img"><img src="assets/garmin/gymtimer.jpg" alt="GymTimer for Garmin" loading="lazy" width="360" height="360"></div>
+          <strong>GymTimer</strong><span class="g-sub" data-i18n="lab.g.gym">Interval workouts</span><span class="g-kind mono">watch app</span>
+        </a>
+        <a class="gapp reveal" href="https://apps.garmin.com/apps/89e8af4c-15e0-4471-a57f-890258f73c90" target="_blank" rel="noopener">
+          <div class="g-img"><img src="assets/garmin/porco-face.jpg" alt="PorcoWatch Face for Garmin" loading="lazy" width="360" height="360"></div>
+          <strong>PorcoWatch Face</strong><span class="g-sub" data-i18n="lab.g.pface">Next Palmeiras match</span><span class="g-kind mono">watch face</span>
+        </a>
+        <a class="gapp reveal" href="https://apps.garmin.com/apps/f8e633ad-e267-436f-849a-220fd850f214" target="_blank" rel="noopener">
+          <div class="g-img"><img src="assets/garmin/porco-app.jpg" alt="PorcoWatch App for Garmin" loading="lazy" width="360" height="360"></div>
+          <strong>PorcoWatch App</strong><span class="g-sub" data-i18n="lab.g.papp">AO VIVO + countdown</span><span class="g-kind mono">watch app</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- LAB: smaller projects, each with a short description and a link -->
   <section class="wrap lab" id="lab">
     <p class="mono accent">// lab/</p>
@@ -126,9 +167,15 @@
           <span class="go mono">pixelfan.barbaproductions.com ↗</span></div>
       </a>
       <a class="mini reveal" href="https://pokemon.barbaproductions.com/index.html" target="_blank" rel="noopener">
-        <div class="mini-img contain"><img src="assets/products/pokemon/device.jpg" alt="Pokémon Desktop device" loading="lazy" width="600" height="800"></div>
+        <div class="mini-img"><img src="assets/products/pokemon/game.jpg" alt="Who's that Pokémon? streak game on Pokémon Desktop Online" loading="lazy" width="808" height="530"></div>
         <div class="mini-body"><span class="mono accent" data-i18n="lab.po.tag">web · game</span><strong>Pokémon Desktop Online</strong>
           <span data-i18n="lab.po.d">The web companion to the Pokémon Desktop device: a silhouette-guessing streak game, a global leaderboard and your synced Pokédex.</span>
+          <span class="go mono">pokemon.barbaproductions.com ↗</span></div>
+      </a>
+      <a class="mini reveal" href="https://pokemon.barbaproductions.com/index.html" target="_blank" rel="noopener">
+        <div class="mini-img contain"><img src="assets/products/pokemon/device.jpg" alt="Pokémon Desktop device showing the daily Pokémon challenge" loading="lazy" width="600" height="800"></div>
+        <div class="mini-body"><span class="mono accent" data-i18n="lab.pk.tag">desktop · game</span><strong>Pokémon Desktop</strong>
+          <span data-i18n="lab.pk.d">A desk clock with a daily Pokémon hunt: catch, score points and fill your Pokédex up to 1025, with a countdown to the next hunt. Syncs with Pokémon Desktop Online.</span>
           <span class="go mono">pokemon.barbaproductions.com ↗</span></div>
       </a>
       <a class="mini reveal" href="https://gymtimer.barbaproductions.com/" target="_blank" rel="noopener">
@@ -143,17 +190,6 @@
           <span data-i18n="lab.gg.d">Runs the workouts you build in GymTimer on your Garmin watch: full-screen phase colors, progressive counters, vibration and beeps. Link it with a code.</span>
           <span class="go mono">gymtimer.barbaproductions.com ↗</span></div>
       </a>
-      <a class="mini reveal" href="https://www.instagram.com/barba.productions/" target="_blank" rel="noopener">
-        <div class="mini-img mono-art"><b>LC</b></div>
-        <div class="mini-body"><span class="mono accent">arduino · leds</span><strong>Barba LED Clock</strong>
-          <span data-i18n="lab.lc.d">A clock built on an LED matrix with Arduino.</span>
-          <span class="go mono">instagram ↗</span></div>
-      </a>
-      <div class="mini reveal">
-        <div class="mini-img mono-art"><b>PK</b></div>
-        <div class="mini-body"><span class="mono accent">desktop</span><strong>Porkemon Desktop</strong>
-          <span data-i18n="lab.pk.d">[Short description of Porkemon Desktop]</span></div>
-      </div>
     </div>
   </section>
 
@@ -208,7 +244,7 @@
   </div>
 </footer>
 
-<script src="i18n.js?v=202612251958"></script>
-<script src="main.js?v=202612251958"></script>
+<script src="i18n.js?v=202612252140"></script>
+<script src="main.js?v=202612252140"></script>
 </body>
 </html>
