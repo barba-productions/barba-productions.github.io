@@ -198,7 +198,7 @@ class Screen{constructor(cv,plan){this.cv=cv;this.plan=plan;cv.width=W*6;cv.heig
   const px=new Uint16Array(X.memory.buffer,X.pixels(),W*H),d=im.data;for(let i=0;i<W*H;i++){const q=px[i];d[i*4]=(q>>11)*8.226;d[i*4+1]=((q>>5)&63)*4.048;d[i*4+2]=(q&31)*8.226;d[i*4+3]=255}sc.putImageData(im,0,0);
   const o=this.cv.getContext('2d');o.imageSmoothingEnabled=false;o.drawImage(small,0,0,W*6,H*6);o.fillStyle=grid||=dots(o);o.fillRect(0,0,W*6,H*6)}}
 function dots(o){const m=document.createElement('canvas');m.width=m.height=6;const x=m.getContext('2d');x.fillStyle='#08080a';x.fillRect(0,0,6,6);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(3,3,2.75,0,7);x.fill();return o.createPattern(m,'repeat')}
-const clock=(min,sec,night)=>({time:lang==='pt'?String(min/60|0).padStart(2,'0')+':'+String(min%60).padStart(2,'0'):((min/60|0)+11)%12+1+':'+String(min%60).padStart(2,'0'),ap:lang==='pt'?'':min<720?'AM':'PM',date:lang==='pt'?'Sex, 25 Dez':'Fri, Dec 25',temp:lang==='pt'?'24°':'76°',city:'Miami',w:2,sec,night});
+const clock=(min,sec,night)=>({time:lang==='pt'?String(min/60|0).padStart(2,'0')+':'+String(min%60).padStart(2,'0'):((min/60|0)+11)%12+1+':'+String(min%60).padStart(2,'0'),ap:lang==='pt'?'':min<720?'AM':'PM',date:lang==='pt'?'Sex, 25 Dez':'Fri, Dec 25',temp:lang==='pt'?'24°':'76°',city:'Miami',w:2,sec:(min%60)*60+sec,night});
 const TOUR=[{s:0,ms:6000},{s:1,k:0,ms:22000},{s:1,k:1,ms:9000},{s:2,k:2,ms:15000}],total=TOUR.reduce((a,x)=>a+x.ms,0);
 const tour=now=>{let t=(now+6000)%total,i=0;while(t>=TOUR[i].ms){t-=TOUR[i].ms;i++}if(still.matches){i=1;t=11000}const x=TOUR[i],s=SONGS[x.k??0];return{screen:x.s,song:s,pos:s.from+t,clock:clock(1108,(now/1000|0)%60,false)}};
 const mood={look:1,song:0,min:1080,light:false};
@@ -206,7 +206,7 @@ const modeAt=m=>{const q=(m-420+1440)%1440;return q>=990?'off':q>=900?'clock':q>
 const live=now=>{const s=SONGS[mood.song],m=mood.light?modeAt(mood.min):'day';return{screen:m==='clock'||m==='off'?0:mood.look,song:s,pos:s.from+(still.matches?10000:now%s.len),clock:clock(mood.min%1440,(now/1000|0)%60,mood.min%1440>=1140||mood.min%1440<400)}};
 const night=now=>({screen:0,song:SONGS[0],pos:0,clock:clock(1367,(now/1000|0)%60,true)});
 const screens=$$('.led').map(c=>new Screen(c,c.closest('#stage')?live:c.closest('#nightRoom')?night:tour));
-Promise.all([fetch('assets/preview.wasm').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)),fetch('assets/covers.565').then(r=>r.arrayBuffer())]).then(([w,a])=>{X=w.instance.exports;X._initialize();ART=new Uint8Array(a);const f=()=>{const n=performance.now();if(!document.hidden)screens.forEach(s=>s.seen&&s.draw(n));setTimeout(f,still.matches?1000:50)};f()});
+Promise.all([fetch('assets/preview.wasm?v=2').then(r=>r.arrayBuffer()).then(b=>WebAssembly.instantiate(b)),fetch('assets/covers.565').then(r=>r.arrayBuffer())]).then(([w,a])=>{X=w.instance.exports;X._initialize();ART=new Uint8Array(a);const f=()=>{const n=performance.now();if(!document.hidden)screens.forEach(s=>s.seen&&s.draw(n));setTimeout(f,still.matches?1000:50)};f()});
 
 /* ---- Rooms ---- */
 $$('.room').forEach(r=>{const[l,t,w,h]=PLACE[r.dataset.view||'wide'];Object.assign(r.querySelector('.led').style,{left:l+'%',top:t+'%',width:w+'%',height:h+'%'})});
