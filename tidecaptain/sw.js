@@ -1,6 +1,6 @@
 // Opens the page and the saved station without internet.
 // Page files: internet first, saved copy when offline. Data files: saved copy first; change DATA when they change.
-const PAGE = 'tide-captain-page-1', DATA = 'tide-captain-data-1';
+const PAGE = 'tide-captain-page-2', DATA = 'tide-captain-data-1';
 const FILES = ['./', 'style.css', 'tide.js', 'words.js', 'app.js', 'manifest.webmanifest', 'assets/icon.svg', 'assets/barba-logo.png', 'assets/watch.jpg',
   ...[500, 600, 700].map(w => `assets/chakra-petch-latin-${w}-normal.woff2`)];
 self.addEventListener('install', event => event.waitUntil((async () => {

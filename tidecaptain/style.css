@@ -78,7 +78,7 @@ header{padding-top:max(14px,env(safe-area-inset-top))!important;display:flex;jus
 #add p{margin:8px 0 16px;max-width:46ch}#add h3{margin:2px 0 8px;font-size:18px;line-height:1.2;color:var(--soft)}
 ol{margin:0;padding-left:1.4em}ol li{padding:3px 0 5px 4px}ol li::marker{color:var(--amber);font-weight:700}
 #wrist{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:center;padding:32px var(--gut);background:#03111f}
-#wrist img{border-radius:12px;flex:none}#wrist div{flex:0 1 460px}#wrist p{margin:8px 0 14px}
+#wrist img{border-radius:12px;flex:none}#wrist div{flex:0 1 460px}#wrist p{margin:8px 0 14px}#wrist .stores{display:flex;flex-wrap:wrap;gap:10px 24px;margin:0}
 footer{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;padding:32px var(--gut) max(40px,env(safe-area-inset-bottom));color:var(--muted);font-size:15px;background:var(--deep)}footer p{max-width:80ch;margin-bottom:8px}footer b{color:var(--ink)}footer>div{flex:1 1 320px}
 .plate{flex:none;background:#eef3f2;border-radius:8px;padding:10px 16px}.plate img{display:block;height:54px;width:auto}
 
@@ -102,7 +102,7 @@ dialog::backdrop{background:rgba(3,12,22,.75)}
 #sky,#add{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
-.brand{font-size:17px}.brand img{width:34px;height:34px}.options{gap:6px}.pair button{min-width:40px;padding:8px 5px}
+.brand{font-size:17px}.brand img{width:34px;height:34px}.options{gap:6px}.pair button{min-width:40px;padding:8px 5px}header{gap:8px}header .brand{font-size:16px;gap:7px;white-space:nowrap}header .brand img{width:28px;height:28px}header .options{flex-wrap:nowrap;gap:8px}#to-add{font-size:14px;white-space:nowrap}header .pair button{min-width:34px}
 #where{flex-wrap:wrap}#where>div{flex:1 1 0}#where>.tools{flex:1 1 100%;justify-content:space-between}#change{flex:1 1 auto;padding-inline:8px}
 #confirm button{flex:1 1 auto}
 #days h2{flex:1;min-width:0;font-size:20px}#days label{margin:0;width:100%;display:flex;align-items:center;justify-content:space-between}

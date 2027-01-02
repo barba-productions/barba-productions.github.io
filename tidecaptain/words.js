@@ -26,13 +26,13 @@ const WORDS = {
     addTitle: 'Keep it on your phone', addText: 'Add Tide Captain to your home screen. It opens full screen like an app, and your last stations work without internet.', addButton: 'Install now',
     ios: 'iPhone and iPad', ios1: 'Open this page in Safari.', ios2: 'Tap the Share button. On newer iPhones, tap the three dots beside the address first.', ios3: 'Scroll down and tap “Add to Home Screen”.', ios4: 'Keep “Open as Web App” on and tap “Add”.',
     droid: 'Android', droid1: 'Open this page in Chrome.', droid2: 'Tap the three dots at the top right.', droid3: 'Tap “Add to Home screen” or “Install app”.', droid4: 'Tap “Install” to confirm.',
-    wristTitle: 'The same tides on your wrist', wristText: 'Tide Captain is also a Garmin watch app and a watch face, with the same stations and the same math as this page. Coming soon to the Connect IQ Store.', wristLink: 'Barba Productions on Connect IQ', watch: 'Tide Captain on a round Garmin watch: height now, curve and next high tide',
+    wristTitle: 'The same tides on your wrist', wristText: 'Tide Captain is also a Garmin watch app and a watch face, with the same stations and the same math as this page. Both are free on the Connect IQ Store.', wristApp: 'Get the watch app', wristFace: 'Get the watch face', watch: 'Tide Captain on a round Garmin watch: height now, curve and next high tide',
     warn: 'Tides are astronomical predictions. Not for navigation.', warn2: 'Wind and pressure can move the real water level.', privacy: 'Your station is kept only in this browser. No login, no tracking.',
     credit: 'Tide data: <a href="https://github.com/openwatersio/tide-database">Neaps tide database</a>, with NOAA and <a href="https://doi.org/10.17882/109129">TICON-4</a> data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified. Cities: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.'
   },
   pt: {
     title: 'Tide Captain, marés altas e baixas perto de você',
-    unit: 'Unidade de altura', clock: 'Formato de hora', language: 'Idioma', install: 'Pôr no celular',
+    unit: 'Unidade de altura', clock: 'Formato de hora', language: 'Idioma', install: 'Instale no celular',
     change: 'Trocar estação', loading: 'Carregando as marés…',
     guessTitle: city => `${city} fica perto de você?`, guessText: 'É um palpite pelo fuso horário do seu aparelho, então pode estar longe de você.',
     exact: 'Usar minha localização', keep: 'Manter esta estação',
@@ -56,7 +56,7 @@ const WORDS = {
     addTitle: 'Deixe no seu celular', addText: 'Adicione o Tide Captain à tela inicial. Ele abre em tela cheia, como um app, e suas últimas estações funcionam sem internet.', addButton: 'Instalar agora',
     ios: 'iPhone e iPad', ios1: 'Abra esta página no Safari.', ios2: 'Toque em Compartilhar. Nos iPhones mais novos, toque antes nos três pontos ao lado do endereço.', ios3: 'Role para baixo e toque em “Adicionar à Tela de Início”.', ios4: 'Deixe “Abrir como App da Web” ligado e toque em “Adicionar”.',
     droid: 'Android', droid1: 'Abra esta página no Chrome.', droid2: 'Toque nos três pontos no canto superior direito.', droid3: 'Toque em “Adicionar à tela inicial” ou “Instalar app”.', droid4: 'Toque em “Instalar” para confirmar.',
-    wristTitle: 'As mesmas marés no seu pulso', wristText: 'O Tide Captain também é um app e um mostrador para relógios Garmin, com as mesmas estações e os mesmos cálculos desta página. Em breve na Connect IQ Store.', wristLink: 'Barba Productions na Connect IQ', watch: 'Tide Captain em um relógio Garmin redondo: altura agora, curva e próxima maré alta',
+    wristTitle: 'As mesmas marés no seu pulso', wristText: 'O Tide Captain também é um app e um mostrador para relógios Garmin, com as mesmas estações e os mesmos cálculos desta página. Os dois são grátis na Connect IQ Store.', wristApp: 'Baixar o app', wristFace: 'Baixar o mostrador', watch: 'Tide Captain em um relógio Garmin redondo: altura agora, curva e próxima maré alta',
     warn: 'As marés são previsões astronômicas. Não use para navegação.', warn2: 'Vento e pressão podem mudar o nível real da água.', privacy: 'Sua estação fica guardada só neste navegador. Sem login e sem rastreamento.',
     credit: 'Dados de maré: <a href="https://github.com/openwatersio/tide-database">Neaps tide database</a>, com dados da NOAA e do <a href="https://doi.org/10.17882/109129">TICON-4</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modificados. Cidades: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0.'
   }
