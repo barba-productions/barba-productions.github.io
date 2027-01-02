@@ -2,6 +2,9 @@
 // ───────────────────────── EDIT HERE ─────────────────────────
 // Main products (carousel). "img" is optional: put a photo in assets/products/ and set e.g. img: 'assets/products/porcodesktop.jpg'
 const PRODUCTS = [
+  { mono: 'TC', chip: 'web app · tides · new', name: 'Tide Captain', url: 'https://barbaproductions.com/tidecaptain/', img: 'assets/products/tidecaptain/card.jpg',
+    en: { desc: 'High and low tides for 5,778 stations: height now, the curve of the day, 7 days, sun and moon. Free, no login, works offline and installs on your phone.', cta: 'barbaproductions.com/tidecaptain' },
+    pt: { desc: 'Marés altas e baixas em 5.778 estações: altura agora, curva do dia, 7 dias, sol e lua. Grátis, sem login, funciona sem internet e instala no celular.', cta: 'barbaproductions.com/tidecaptain' } },
   { mono: 'PX', chip: 'Wi-Fi · LED · new', name: 'Pixelify', url: 'https://barbaproductions.com/pixelify/', img: 'assets/products/pixelify/song.jpg',
     en: { desc: 'A light piece for the room where you listen: the cover, the title and the lyrics of the song that is playing, and a quiet clock when the music stops.', cta: 'barbaproductions.com/pixelify' },
     pt: { desc: 'Uma peça de luz para o ambiente onde você ouve música: a capa, o título e a letra do que está tocando, e um relógio discreto quando a música para.', cta: 'barbaproductions.com/pixelify' } },

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tide Captain, high and low tides near you</title>
+<meta name="description" content="Free tide web app for phone and laptop: height now, next high and low tide, 7 days, sun and moon for 5,778 stations. No login. Works offline.">
+<link rel="canonical" href="https://barbaproductions.com/tidecaptain/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1e33">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Tide Captain">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Barba Productions">
+<meta property="og:title" content="Tide Captain, high and low tides near you">
+<meta property="og:description" content="Free tide web app for phone and laptop. 5,778 stations, no login, works offline.">
+<meta property="og:image" content="https://barbaproductions.com/tidecaptain/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://barbaproductions.com/tidecaptain/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="assets/icon.svg" width="40" height="40" alt=""><span>Tide Captain</span></a>
+  <div class="options">
+    <a id="to-add" href="#add" data-t="install">Add to phone</a>
+    <div class="pair" role="group" data-t-label="language" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+  </div>
+</header>
+
+<main id="top">
+  <p id="wait" data-t="loading">Loading the tides…</p>
+  <section id="place" hidden>
+    <div id="where">
+      <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6"/></svg>
+      <div><h1 id="name"></h1><p id="detail"></p></div>
+      <div class="tools">
+        <button type="button" id="change" data-t="change">Change station</button>
+        <div class="pair" role="group" data-t-label="unit" aria-label="Height unit"><button type="button" id="unit-ft">ft</button><button type="button" id="unit-m">m</button></div>
+        <div class="pair" role="group" data-t-label="clock" aria-label="Time format"><button type="button" id="clock-12">12h</button><button type="button" id="clock-24">24h</button></div>
+      </div>
+    </div>
+    <div id="confirm" hidden>
+      <p><b id="ask"></b> <span id="why"></span></p>
+      <div><button type="button" id="exact" class="main" data-t="exact">Use my location</button><button type="button" id="keep" data-t="keep">Keep this station</button></div>
+    </div>
+  </section>
+
+  <section id="find" hidden>
+    <div>
+      <h1 id="find-title"></h1>
+      <p id="find-text"></p>
+      <div class="search" id="search-page"></div>
+    </div>
+  </section>
+
+  <div id="tides" hidden>
+    <section id="hero">
+      <svg id="dial" viewBox="0 0 454 454" role="img"></svg>
+      <div id="day">
+        <div id="days">
+          <button type="button" id="before" data-t-label="before" aria-label="Day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <h2 id="date"></h2>
+          <button type="button" id="after" data-t-label="after" aria-label="Day after"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" id="today" data-t="back">Back to now</button>
+          <label><span data-t="goto">Go to</span> <input type="date" id="pick"></label>
+        </div>
+        <p id="read" aria-live="off"></p>
+        <svg id="chart" tabindex="0" role="slider" data-t-label="chart" aria-label="Tide at a chosen time"></svg>
+        <ul id="list"></ul>
+      </div>
+    </section>
+
+    <section id="week">
+      <div class="head"><h2 data-t="week">Next 7 days</h2><p id="best"></p></div>
+      <div id="rows"></div>
+    </section>
+
+    <section id="sky">
+      <div><h2 data-t="sky">Sun and moon</h2><svg id="arch" viewBox="0 0 440 232" role="img"></svg></div>
+      <div id="moon"><h2 id="kind"></h2><p id="kind-text"></p><dl id="facts"></dl></div>
+      <div><h2 data-t="near">Stations nearby</h2><ul id="near"></ul></div>
+    </section>
+
+  </div>
+
+  <section id="add">
+    <div><h2 data-t="addTitle">Keep it on your phone</h2><p data-t="addText"></p><button type="button" id="add-now" class="main" data-t="addButton" hidden>Install now</button></div>
+    <div><h3 data-t="ios">iPhone and iPad</h3><ol><li data-t="ios1"></li><li data-t="ios2"></li><li data-t="ios3"></li><li data-t="ios4"></li></ol></div>
+    <div><h3 data-t="droid">Android</h3><ol><li data-t="droid1"></li><li data-t="droid2"></li><li data-t="droid3"></li><li data-t="droid4"></li></ol></div>
+  </section>
+
+  <section id="wrist">
+    <img id="watch" src="assets/watch.jpg" width="220" height="220" loading="lazy" alt="">
+    <div><h2 data-t="wristTitle">The same tides on your wrist</h2><p data-t="wristText"></p>
+    <a href="https://apps.garmin.com/developer/b0b9b513-954a-48b4-b4e1-912867a8e521/apps" data-t="wristLink">Barba Productions on Connect IQ</a></div>
+  </section>
+</main>
+
+<footer>
+  <a class="plate" href="https://barbaproductions.com/"><img src="assets/barba-logo.png" width="1400" height="402" alt="Barba Productions"></a>
+  <div>
+    <p><b data-t="warn">Tides are astronomical predictions. Not for navigation.</b> <span data-t="warn2"></span></p>
+    <p data-t="privacy"></p>
+    <p id="credit"></p>
+  </div>
+</footer>
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div class="bar"><h2 id="picker-title" data-t="picker">Choose your station</h2><button type="button" id="close" data-t-label="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="search" id="search-dialog"></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="tide.js"></script>
+<script src="words.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
